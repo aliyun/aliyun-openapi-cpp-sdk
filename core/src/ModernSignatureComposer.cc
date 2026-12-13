@@ -190,6 +190,10 @@ HttpRequest ModernSignatureComposer::build(const std::string &endpoint, const Se
       if (request.header("content-type").empty()) request.setHeader("content-type", "application/octet-stream");
     }
   }
+  // libcurl adds this header for POSTFIELDS, including an empty POST/DELETE.
+  // Materialize it before signing so V4 never sends an unsigned content-type.
+  if ((method == HttpRequest::Post || method == HttpRequest::Delete) && request.header("content-type").empty())
+    request.setHeader("content-type", "application/x-www-form-urlencoded");
   request.setBody(body.data(), body.size());
   if (!body.empty()) request.setHeader("content-md5", ComputeContentMD5(body.data(), body.size()));
   request.setHeader("host", endpoint);

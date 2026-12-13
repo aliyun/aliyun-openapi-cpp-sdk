@@ -15,6 +15,8 @@ app.all('/signature-payload-fixture', function (req, res) {
     res.json({
       method: req.method,
       size: bytes.length,
+      contentType: req.headers['content-type'],
+      contentTypeSigned: /SignedHeaders=[^,]*\bcontent-type\b/.test(req.headers.authorization || ''),
       sha256Matches: crypto.createHash('sha256').update(bytes).digest('hex') === req.headers['x-acs-content-sha256'],
       md5Matches: crypto.createHash('md5').update(bytes).digest('base64') === req.headers['content-md5']
     });

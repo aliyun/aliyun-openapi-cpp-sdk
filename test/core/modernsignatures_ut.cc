@@ -186,4 +186,22 @@ TEST(ModernSignatures, BinaryPayloadIsNotTruncatedByTheHttpTransport) {
   }
 }
 
+TEST(ModernSignatures, EmptyPostAndDeleteSignTheTransportContentType) {
+  for (auto version : {SignatureVersion::V3, SignatureVersion::V4}) {
+    ClientConfiguration config("test-region-1"); config.setSignatureVersion(version);
+    CommonClient client(Credentials("fixture-key", "fixture-secret"), config);
+    for (auto method : {HttpRequest::Post, HttpRequest::Delete}) {
+      CommonRequest request; request.setProduct("FixtureProduct"); request.setVersion("2023-01-01");
+      request.setDomain("127.0.0.1:8021"); request.setScheme("http"); request.setResourcePath("/signature-payload-fixture");
+      request.setHttpMethod(method);
+      auto outcome = client.commonResponse(request); ASSERT_TRUE(outcome.isSuccess());
+      Json::Value response; Json::Reader reader; ASSERT_TRUE(reader.parse(outcome.result().payload(), response));
+      EXPECT_EQ(HttpMethodToString(method), response["method"].asString());
+      EXPECT_EQ(0, response["size"].asInt()); EXPECT_TRUE(response["sha256Matches"].asBool());
+      EXPECT_EQ("application/x-www-form-urlencoded", response["contentType"].asString());
+      EXPECT_TRUE(response["contentTypeSigned"].asBool());
+    }
+  }
+}
+
 }
