@@ -149,6 +149,15 @@ TEST(ModernSignatures, SystemVersionDoesNotHideTheBusinessSetter) {
   EXPECT_EQ(0, built.header("authorization").find("ACS4-HMAC-SHA256"));
 }
 
+TEST(ModernSignatures, XmlResponseFormatIsPreserved) {
+  ClientConfiguration config("test-region-1"); config.setSignatureVersion(SignatureVersion::V4);
+  InspectCommon client(Credentials("fixture-key", "fixture-secret"), config);
+  CommonRequest request; request.setProduct("FixtureProduct"); request.setVersion("2023-01-01");
+  request.setQueryParameter("Format", "XML");
+  auto built = client.buildHttpRequest("fixture.example.test", request, HttpRequest::Get);
+  EXPECT_EQ("application/xml", built.header("accept"));
+}
+
 TEST(ModernSignatures, ScopeInferenceDefaultsAndMissingProduct) {
   ClientConfiguration config;
   EXPECT_EQ(SignatureVersion::V1, config.signatureVersion());

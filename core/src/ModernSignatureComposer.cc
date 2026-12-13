@@ -173,6 +173,11 @@ HttpRequest ModernSignatureComposer::build(const std::string &endpoint, const Se
     normalized[name] = normalized.count(name) ? normalized[name] + "," + trim(h.second) : trim(h.second);
   }
   for (const auto &h : normalized) request.setHeader(h.first, h.second);
+  if (request.header("accept").empty()) {
+    auto accept = query.find("Accept"), format = query.find("Format");
+    request.setHeader("accept", !rpc && accept != query.end() ? accept->second :
+        (format != query.end() && format->second == "XML" ? "application/xml" : "application/json"));
+  }
   request.removeHeader("authorization");
   request.removeHeader("x-acs-content-sm3");
   std::string body;
