@@ -65,4 +65,9 @@ void ClientConfiguration::setRejectUnauthorized(const bool rejectUnauthorized) {
   rejectUnauthorized_ = rejectUnauthorized;
 }
 
+SignatureVersion ClientConfiguration::signatureVersion() const { return signatureVersion_; }
+void ClientConfiguration::setSignatureVersion(SignatureVersion version) { signatureVersion_ = version; }
+std::string ClientConfiguration::endpointSuffix() const { return endpointSuffix_; }
+void ClientConfiguration::setEndpointSuffix(const std::string &suffix) { endpointSuffix_ = suffix; }
+
 } // namespace AlibabaCloud

@@ -36,6 +36,7 @@ endif()
 include_directories("../../core/include/")
 
 add_executable(core_ut
+  modernsignatures_ut.cc
   alibabacloud_ut.cc
   asynccallercontext_ut.cc
   coreclient_ut.cc
