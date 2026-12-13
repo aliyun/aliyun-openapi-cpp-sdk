@@ -132,6 +132,23 @@ TEST(ModernSignatures, CopyAndMovePreserveAsyncRequestConfigurationAndBody) {
   }
 }
 
+class BusinessSignatureRequest : public FixtureRpcRequest {
+public:
+  void setSignatureVersion(const std::string &value) { setParameter("SignatureVersion", value); }
+  std::string getSignatureVersion() const { return parameter("SignatureVersion"); }
+};
+TEST(ModernSignatures, SystemVersionDoesNotHideTheBusinessSetter) {
+  ClientConfiguration config("test-region-1");
+  auto credentials = std::make_shared<SimpleCredentialsProvider>("fixture-key", "fixture-secret");
+  InspectRpc client("FixtureProduct", credentials, config);
+  BusinessSignatureRequest request; request.setSignatureVersion("callback-choice");
+  request.setSysSignatureVersion(SignatureVersion::V4);
+  auto built = client.buildHttpRequest("fixture.example.test", request, HttpRequest::Get);
+  EXPECT_EQ("callback-choice", request.getSignatureVersion());
+  EXPECT_NE(std::string::npos, built.url().query().find("SignatureVersion=callback-choice"));
+  EXPECT_EQ(0, built.header("authorization").find("ACS4-HMAC-SHA256"));
+}
+
 TEST(ModernSignatures, ScopeInferenceDefaultsAndMissingProduct) {
   ClientConfiguration config;
   EXPECT_EQ(SignatureVersion::V1, config.signatureVersion());

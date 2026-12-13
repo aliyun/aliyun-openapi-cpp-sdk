@@ -21,6 +21,8 @@ configuration.setEndpointSuffix("example.test"); // configure before constructin
 // request.setEndpointSuffix("example.test") overrides the client suffix.
 ```
 
+For generated models with a business `setSignatureVersion(string)` method, select the signing protocol with `request.setSysSignatureVersion(SignatureVersion::V4)` instead. The business setter remains unchanged.
+
 Generated product clients use the same `ClientConfiguration` switch. A request's default `SignatureVersion::Default` inherits the client setting; an explicit request version overrides it. Set a raw body with `setContent(data, size)` on Common requests, or use the product request's existing body setters. New fields, headers and payloads survive request copying for asynchronous/callable requests. libcurl uses explicit byte lengths for binary payloads, including embedded NUL bytes.
 
 Both versions use HMAC-SHA256. V4 derives a signing key for the UTC date, signing region and **case-sensitive product code**. Explicitly selecting a version does not enable automatic fallback. The existing default RPC/ROA protocol and existing legacy signer configuration remain unchanged.

@@ -34,6 +34,8 @@ public:
   virtual ~ServiceRequest();
   SignatureVersion signatureVersion() const;
   void setSignatureVersion(SignatureVersion version);
+  // Remains accessible on generated models that have a business setSignatureVersion(string).
+  void setSysSignatureVersion(SignatureVersion version) { setSignatureVersion(version); }
   std::string endpointSuffix() const;
   void setEndpointSuffix(const std::string &suffix);
 
