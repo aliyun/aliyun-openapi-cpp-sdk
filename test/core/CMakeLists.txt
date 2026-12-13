@@ -14,7 +14,7 @@ include(DownloadProject.cmake)
 download_project(PROJ                googletest
                  PREFIX              CMAKE_SOURCE_DIR/test/googletest
                  GIT_REPOSITORY      https://github.com/google/googletest.git
-                 GIT_TAG             master
+                 GIT_TAG             58d77fa8070e8cec2dc1ed015d66b454c8d78850
                  ${UPDATE_DISCONNECTED_IF_AVAILABLE}
 )
 
