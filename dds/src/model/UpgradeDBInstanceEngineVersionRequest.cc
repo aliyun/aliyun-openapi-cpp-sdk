@@ -34,6 +34,15 @@ void UpgradeDBInstanceEngineVersionRequest::setResourceOwnerId(long resourceOwne
   setParameter(std::string("ResourceOwnerId"), std::to_string(resourceOwnerId));
 }
 
+std::string UpgradeDBInstanceEngineVersionRequest::getClientToken() const {
+  return clientToken_;
+}
+
+void UpgradeDBInstanceEngineVersionRequest::setClientToken(const std::string &clientToken) {
+  clientToken_ = clientToken;
+  setParameter(std::string("ClientToken"), clientToken);
+}
+
 std::string UpgradeDBInstanceEngineVersionRequest::getEngineVersion() const {
   return engineVersion_;
 }
@@ -68,6 +77,15 @@ std::string UpgradeDBInstanceEngineVersionRequest::getDBInstanceId() const {
 void UpgradeDBInstanceEngineVersionRequest::setDBInstanceId(const std::string &dBInstanceId) {
   dBInstanceId_ = dBInstanceId;
   setParameter(std::string("DBInstanceId"), dBInstanceId);
+}
+
+bool UpgradeDBInstanceEngineVersionRequest::getDryRun() const {
+  return dryRun_;
+}
+
+void UpgradeDBInstanceEngineVersionRequest::setDryRun(bool dryRun) {
+  dryRun_ = dryRun;
+  setParameter(std::string("DryRun"), dryRun ? "true" : "false");
 }
 
 std::string UpgradeDBInstanceEngineVersionRequest::getResourceOwnerAccount() const {

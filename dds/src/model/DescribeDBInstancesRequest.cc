@@ -52,6 +52,110 @@ void DescribeDBInstancesRequest::setNetworkType(const std::string &networkType) 
   setParameter(std::string("NetworkType"), networkType);
 }
 
+std::string DescribeDBInstancesRequest::getResourceGroupId() const {
+  return resourceGroupId_;
+}
+
+void DescribeDBInstancesRequest::setResourceGroupId(const std::string &resourceGroupId) {
+  resourceGroupId_ = resourceGroupId;
+  setParameter(std::string("ResourceGroupId"), resourceGroupId);
+}
+
+std::string DescribeDBInstancesRequest::getDBInstanceDescription() const {
+  return dBInstanceDescription_;
+}
+
+void DescribeDBInstancesRequest::setDBInstanceDescription(const std::string &dBInstanceDescription) {
+  dBInstanceDescription_ = dBInstanceDescription;
+  setParameter(std::string("DBInstanceDescription"), dBInstanceDescription);
+}
+
+std::vector<DescribeDBInstancesRequest::Tag> DescribeDBInstancesRequest::getTag() const {
+  return tag_;
+}
+
+void DescribeDBInstancesRequest::setTag(const std::vector<DescribeDBInstancesRequest::Tag> &tag) {
+  tag_ = tag;
+  for(int dep1 = 0; dep1 != tag.size(); dep1++) {
+  auto tagObj = tag.at(dep1);
+  std::string tagObjStr = std::string("Tag") + "." + std::to_string(dep1 + 1);
+    setParameter(tagObjStr + ".Value", tagObj.value);
+    setParameter(tagObjStr + ".Key", tagObj.key);
+  }
+}
+
+std::string DescribeDBInstancesRequest::getExpireTime() const {
+  return expireTime_;
+}
+
+void DescribeDBInstancesRequest::setExpireTime(const std::string &expireTime) {
+  expireTime_ = expireTime;
+  setParameter(std::string("ExpireTime"), expireTime);
+}
+
+std::string DescribeDBInstancesRequest::getKeyId() const {
+  return keyId_;
+}
+
+void DescribeDBInstancesRequest::setKeyId(const std::string &keyId) {
+  keyId_ = keyId;
+  setParameter(std::string("KeyId"), keyId);
+}
+
+std::string DescribeDBInstancesRequest::getConnectionDomain() const {
+  return connectionDomain_;
+}
+
+void DescribeDBInstancesRequest::setConnectionDomain(const std::string &connectionDomain) {
+  connectionDomain_ = connectionDomain;
+  setParameter(std::string("ConnectionDomain"), connectionDomain);
+}
+
+long DescribeDBInstancesRequest::getOwnerId() const {
+  return ownerId_;
+}
+
+void DescribeDBInstancesRequest::setOwnerId(long ownerId) {
+  ownerId_ = ownerId;
+  setParameter(std::string("OwnerId"), std::to_string(ownerId));
+}
+
+std::string DescribeDBInstancesRequest::getDBInstanceType() const {
+  return dBInstanceType_;
+}
+
+void DescribeDBInstancesRequest::setDBInstanceType(const std::string &dBInstanceType) {
+  dBInstanceType_ = dBInstanceType;
+  setParameter(std::string("DBInstanceType"), dBInstanceType);
+}
+
+std::string DescribeDBInstancesRequest::getDBInstanceClass() const {
+  return dBInstanceClass_;
+}
+
+void DescribeDBInstancesRequest::setDBInstanceClass(const std::string &dBInstanceClass) {
+  dBInstanceClass_ = dBInstanceClass;
+  setParameter(std::string("DBInstanceClass"), dBInstanceClass);
+}
+
+std::string DescribeDBInstancesRequest::getVSwitchId() const {
+  return vSwitchId_;
+}
+
+void DescribeDBInstancesRequest::setVSwitchId(const std::string &vSwitchId) {
+  vSwitchId_ = vSwitchId;
+  setParameter(std::string("VSwitchId"), vSwitchId);
+}
+
+std::string DescribeDBInstancesRequest::getZoneId() const {
+  return zoneId_;
+}
+
+void DescribeDBInstancesRequest::setZoneId(const std::string &zoneId) {
+  zoneId_ = zoneId;
+  setParameter(std::string("ZoneId"), zoneId);
+}
+
 int DescribeDBInstancesRequest::getPageNumber() const {
   return pageNumber_;
 }
@@ -77,15 +181,6 @@ std::string DescribeDBInstancesRequest::getAccessKeyId() const {
 void DescribeDBInstancesRequest::setAccessKeyId(const std::string &accessKeyId) {
   accessKeyId_ = accessKeyId;
   setParameter(std::string("AccessKeyId"), accessKeyId);
-}
-
-std::string DescribeDBInstancesRequest::getResourceGroupId() const {
-  return resourceGroupId_;
-}
-
-void DescribeDBInstancesRequest::setResourceGroupId(const std::string &resourceGroupId) {
-  resourceGroupId_ = resourceGroupId;
-  setParameter(std::string("ResourceGroupId"), resourceGroupId);
 }
 
 std::string DescribeDBInstancesRequest::getExpired() const {
@@ -142,15 +237,6 @@ void DescribeDBInstancesRequest::setDBInstanceId(const std::string &dBInstanceId
   setParameter(std::string("DBInstanceId"), dBInstanceId);
 }
 
-std::string DescribeDBInstancesRequest::getDBInstanceDescription() const {
-  return dBInstanceDescription_;
-}
-
-void DescribeDBInstancesRequest::setDBInstanceDescription(const std::string &dBInstanceDescription) {
-  dBInstanceDescription_ = dBInstanceDescription;
-  setParameter(std::string("DBInstanceDescription"), dBInstanceDescription);
-}
-
 std::string DescribeDBInstancesRequest::getDBInstanceStatus() const {
   return dBInstanceStatus_;
 }
@@ -158,29 +244,6 @@ std::string DescribeDBInstancesRequest::getDBInstanceStatus() const {
 void DescribeDBInstancesRequest::setDBInstanceStatus(const std::string &dBInstanceStatus) {
   dBInstanceStatus_ = dBInstanceStatus;
   setParameter(std::string("DBInstanceStatus"), dBInstanceStatus);
-}
-
-std::vector<DescribeDBInstancesRequest::Tag> DescribeDBInstancesRequest::getTag() const {
-  return tag_;
-}
-
-void DescribeDBInstancesRequest::setTag(const std::vector<DescribeDBInstancesRequest::Tag> &tag) {
-  tag_ = tag;
-  for(int dep1 = 0; dep1 != tag.size(); dep1++) {
-  auto tagObj = tag.at(dep1);
-  std::string tagObjStr = std::string("Tag") + "." + std::to_string(dep1 + 1);
-    setParameter(tagObjStr + ".Value", tagObj.value);
-    setParameter(tagObjStr + ".Key", tagObj.key);
-  }
-}
-
-std::string DescribeDBInstancesRequest::getExpireTime() const {
-  return expireTime_;
-}
-
-void DescribeDBInstancesRequest::setExpireTime(const std::string &expireTime) {
-  expireTime_ = expireTime;
-  setParameter(std::string("ExpireTime"), expireTime);
 }
 
 std::string DescribeDBInstancesRequest::getResourceOwnerAccount() const {
@@ -201,51 +264,6 @@ void DescribeDBInstancesRequest::setOwnerAccount(const std::string &ownerAccount
   setParameter(std::string("OwnerAccount"), ownerAccount);
 }
 
-std::string DescribeDBInstancesRequest::getConnectionDomain() const {
-  return connectionDomain_;
-}
-
-void DescribeDBInstancesRequest::setConnectionDomain(const std::string &connectionDomain) {
-  connectionDomain_ = connectionDomain;
-  setParameter(std::string("ConnectionDomain"), connectionDomain);
-}
-
-long DescribeDBInstancesRequest::getOwnerId() const {
-  return ownerId_;
-}
-
-void DescribeDBInstancesRequest::setOwnerId(long ownerId) {
-  ownerId_ = ownerId;
-  setParameter(std::string("OwnerId"), std::to_string(ownerId));
-}
-
-std::string DescribeDBInstancesRequest::getDBInstanceType() const {
-  return dBInstanceType_;
-}
-
-void DescribeDBInstancesRequest::setDBInstanceType(const std::string &dBInstanceType) {
-  dBInstanceType_ = dBInstanceType;
-  setParameter(std::string("DBInstanceType"), dBInstanceType);
-}
-
-std::string DescribeDBInstancesRequest::getDBInstanceClass() const {
-  return dBInstanceClass_;
-}
-
-void DescribeDBInstancesRequest::setDBInstanceClass(const std::string &dBInstanceClass) {
-  dBInstanceClass_ = dBInstanceClass;
-  setParameter(std::string("DBInstanceClass"), dBInstanceClass);
-}
-
-std::string DescribeDBInstancesRequest::getVSwitchId() const {
-  return vSwitchId_;
-}
-
-void DescribeDBInstancesRequest::setVSwitchId(const std::string &vSwitchId) {
-  vSwitchId_ = vSwitchId;
-  setParameter(std::string("VSwitchId"), vSwitchId);
-}
-
 std::string DescribeDBInstancesRequest::getVpcId() const {
   return vpcId_;
 }
@@ -253,15 +271,6 @@ std::string DescribeDBInstancesRequest::getVpcId() const {
 void DescribeDBInstancesRequest::setVpcId(const std::string &vpcId) {
   vpcId_ = vpcId;
   setParameter(std::string("VpcId"), vpcId);
-}
-
-std::string DescribeDBInstancesRequest::getZoneId() const {
-  return zoneId_;
-}
-
-void DescribeDBInstancesRequest::setZoneId(const std::string &zoneId) {
-  zoneId_ = zoneId;
-  setParameter(std::string("ZoneId"), zoneId);
 }
 
 std::string DescribeDBInstancesRequest::getChargeType() const {

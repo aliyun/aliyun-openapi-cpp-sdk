@@ -34,6 +34,15 @@ void UpgradeDBInstanceKernelVersionRequest::setResourceOwnerId(long resourceOwne
   setParameter(std::string("ResourceOwnerId"), std::to_string(resourceOwnerId));
 }
 
+std::string UpgradeDBInstanceKernelVersionRequest::getClientToken() const {
+  return clientToken_;
+}
+
+void UpgradeDBInstanceKernelVersionRequest::setClientToken(const std::string &clientToken) {
+  clientToken_ = clientToken;
+  setParameter(std::string("ClientToken"), clientToken);
+}
+
 std::string UpgradeDBInstanceKernelVersionRequest::getAccessKeyId() const {
   return accessKeyId_;
 }
@@ -61,6 +70,15 @@ void UpgradeDBInstanceKernelVersionRequest::setDBInstanceId(const std::string &d
   setParameter(std::string("DBInstanceId"), dBInstanceId);
 }
 
+bool UpgradeDBInstanceKernelVersionRequest::getDryRun() const {
+  return dryRun_;
+}
+
+void UpgradeDBInstanceKernelVersionRequest::setDryRun(bool dryRun) {
+  dryRun_ = dryRun;
+  setParameter(std::string("DryRun"), dryRun ? "true" : "false");
+}
+
 std::string UpgradeDBInstanceKernelVersionRequest::getResourceOwnerAccount() const {
   return resourceOwnerAccount_;
 }
@@ -86,5 +104,14 @@ long UpgradeDBInstanceKernelVersionRequest::getOwnerId() const {
 void UpgradeDBInstanceKernelVersionRequest::setOwnerId(long ownerId) {
   ownerId_ = ownerId;
   setParameter(std::string("OwnerId"), std::to_string(ownerId));
+}
+
+std::string UpgradeDBInstanceKernelVersionRequest::getCharacterType() const {
+  return characterType_;
+}
+
+void UpgradeDBInstanceKernelVersionRequest::setCharacterType(const std::string &characterType) {
+  characterType_ = characterType;
+  setParameter(std::string("CharacterType"), characterType);
 }
 

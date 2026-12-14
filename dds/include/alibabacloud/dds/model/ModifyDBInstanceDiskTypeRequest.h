@@ -32,6 +32,8 @@ public:
 	~ModifyDBInstanceDiskTypeRequest();
 	long getResourceOwnerId() const;
 	void setResourceOwnerId(long resourceOwnerId);
+	std::string getClientToken() const;
+	void setClientToken(const std::string &clientToken);
 	std::string getExtraParam() const;
 	void setExtraParam(const std::string &extraParam);
 	std::string getCouponNo() const;
@@ -46,6 +48,8 @@ public:
 	void setBusinessInfo(const std::string &businessInfo);
 	bool getAutoPay() const;
 	void setAutoPay(bool autoPay);
+	bool getDryRun() const;
+	void setDryRun(bool dryRun);
 	long getProvisionedIops() const;
 	void setProvisionedIops(long provisionedIops);
 	std::string getAutoRenew() const;
@@ -55,6 +59,7 @@ public:
 
 private:
 	long resourceOwnerId_;
+	std::string clientToken_;
 	std::string extraParam_;
 	std::string couponNo_;
 	std::string accessKeyId_;
@@ -62,6 +67,7 @@ private:
 	std::string dbInstanceStorageType_;
 	std::string businessInfo_;
 	bool autoPay_;
+	bool dryRun_;
 	long provisionedIops_;
 	std::string autoRenew_;
 	std::string orderType_;

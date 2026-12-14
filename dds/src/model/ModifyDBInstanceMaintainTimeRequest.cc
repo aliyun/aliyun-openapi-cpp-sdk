@@ -34,6 +34,15 @@ void ModifyDBInstanceMaintainTimeRequest::setResourceOwnerId(long resourceOwnerI
   setParameter(std::string("ResourceOwnerId"), std::to_string(resourceOwnerId));
 }
 
+std::string ModifyDBInstanceMaintainTimeRequest::getClientToken() const {
+  return clientToken_;
+}
+
+void ModifyDBInstanceMaintainTimeRequest::setClientToken(const std::string &clientToken) {
+  clientToken_ = clientToken;
+  setParameter(std::string("ClientToken"), clientToken);
+}
+
 std::string ModifyDBInstanceMaintainTimeRequest::getAccessKeyId() const {
   return accessKeyId_;
 }
@@ -59,6 +68,15 @@ std::string ModifyDBInstanceMaintainTimeRequest::getDBInstanceId() const {
 void ModifyDBInstanceMaintainTimeRequest::setDBInstanceId(const std::string &dBInstanceId) {
   dBInstanceId_ = dBInstanceId;
   setParameter(std::string("DBInstanceId"), dBInstanceId);
+}
+
+bool ModifyDBInstanceMaintainTimeRequest::getDryRun() const {
+  return dryRun_;
+}
+
+void ModifyDBInstanceMaintainTimeRequest::setDryRun(bool dryRun) {
+  dryRun_ = dryRun;
+  setParameter(std::string("DryRun"), dryRun ? "true" : "false");
 }
 
 std::string ModifyDBInstanceMaintainTimeRequest::getResourceOwnerAccount() const {

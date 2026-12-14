@@ -97,3 +97,12 @@ void CreateBackupRequest::setBackupRetentionPeriod(long backupRetentionPeriod) {
   setParameter(std::string("BackupRetentionPeriod"), std::to_string(backupRetentionPeriod));
 }
 
+std::string CreateBackupRequest::getComment() const {
+  return comment_;
+}
+
+void CreateBackupRequest::setComment(const std::string &comment) {
+  comment_ = comment;
+  setParameter(std::string("Comment"), comment);
+}
+

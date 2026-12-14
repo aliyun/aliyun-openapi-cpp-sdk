@@ -85,6 +85,15 @@ void CreateShardingDBInstanceRequest::setReplicaSet(const std::vector<CreateShar
   }
 }
 
+bool CreateShardingDBInstanceRequest::getTTLEnabled() const {
+  return tTLEnabled_;
+}
+
+void CreateShardingDBInstanceRequest::setTTLEnabled(bool tTLEnabled) {
+  tTLEnabled_ = tTLEnabled;
+  setParameter(std::string("TTLEnabled"), tTLEnabled ? "true" : "false");
+}
+
 std::string CreateShardingDBInstanceRequest::getStorageType() const {
   return storageType_;
 }
@@ -101,6 +110,15 @@ std::string CreateShardingDBInstanceRequest::getResourceGroupId() const {
 void CreateShardingDBInstanceRequest::setResourceGroupId(const std::string &resourceGroupId) {
   resourceGroupId_ = resourceGroupId;
   setParameter(std::string("ResourceGroupId"), resourceGroupId);
+}
+
+std::string CreateShardingDBInstanceRequest::getMaintainStartTime() const {
+  return maintainStartTime_;
+}
+
+void CreateShardingDBInstanceRequest::setMaintainStartTime(const std::string &maintainStartTime) {
+  maintainStartTime_ = maintainStartTime;
+  setParameter(std::string("MaintainStartTime"), maintainStartTime);
 }
 
 std::string CreateShardingDBInstanceRequest::getDBInstanceDescription() const {
@@ -144,6 +162,15 @@ void CreateShardingDBInstanceRequest::setPeriod(int period) {
   setParameter(std::string("Period"), std::to_string(period));
 }
 
+bool CreateShardingDBInstanceRequest::getDryRun() const {
+  return dryRun_;
+}
+
+void CreateShardingDBInstanceRequest::setDryRun(bool dryRun) {
+  dryRun_ = dryRun;
+  setParameter(std::string("DryRun"), dryRun ? "true" : "false");
+}
+
 std::string CreateShardingDBInstanceRequest::getBackupId() const {
   return backupId_;
 }
@@ -183,6 +210,15 @@ long CreateShardingDBInstanceRequest::getOwnerId() const {
 void CreateShardingDBInstanceRequest::setOwnerId(long ownerId) {
   ownerId_ = ownerId;
   setParameter(std::string("OwnerId"), std::to_string(ownerId));
+}
+
+std::string CreateShardingDBInstanceRequest::getMaintainEndTime() const {
+  return maintainEndTime_;
+}
+
+void CreateShardingDBInstanceRequest::setMaintainEndTime(const std::string &maintainEndTime) {
+  maintainEndTime_ = maintainEndTime;
+  setParameter(std::string("MaintainEndTime"), maintainEndTime);
 }
 
 std::string CreateShardingDBInstanceRequest::getSecurityIPList() const {
@@ -241,6 +277,24 @@ std::string CreateShardingDBInstanceRequest::getZoneId() const {
 void CreateShardingDBInstanceRequest::setZoneId(const std::string &zoneId) {
   zoneId_ = zoneId;
   setParameter(std::string("ZoneId"), zoneId);
+}
+
+int CreateShardingDBInstanceRequest::getSearchStorage() const {
+  return searchStorage_;
+}
+
+void CreateShardingDBInstanceRequest::setSearchStorage(int searchStorage) {
+  searchStorage_ = searchStorage;
+  setParameter(std::string("SearchStorage"), std::to_string(searchStorage));
+}
+
+std::string CreateShardingDBInstanceRequest::getSearchClass() const {
+  return searchClass_;
+}
+
+void CreateShardingDBInstanceRequest::setSearchClass(const std::string &searchClass) {
+  searchClass_ = searchClass;
+  setParameter(std::string("SearchClass"), searchClass);
 }
 
 std::string CreateShardingDBInstanceRequest::getClientToken() const {
@@ -367,6 +421,24 @@ bool CreateShardingDBInstanceRequest::getEncrypted() const {
 void CreateShardingDBInstanceRequest::setEncrypted(bool encrypted) {
   encrypted_ = encrypted;
   setParameter(std::string("Encrypted"), encrypted ? "true" : "false");
+}
+
+bool CreateShardingDBInstanceRequest::getOpenSearch() const {
+  return openSearch_;
+}
+
+void CreateShardingDBInstanceRequest::setOpenSearch(bool openSearch) {
+  openSearch_ = openSearch;
+  setParameter(std::string("OpenSearch"), openSearch ? "true" : "false");
+}
+
+int CreateShardingDBInstanceRequest::getSearchCount() const {
+  return searchCount_;
+}
+
+void CreateShardingDBInstanceRequest::setSearchCount(int searchCount) {
+  searchCount_ = searchCount;
+  setParameter(std::string("SearchCount"), std::to_string(searchCount));
 }
 
 std::string CreateShardingDBInstanceRequest::getVpcId() const {

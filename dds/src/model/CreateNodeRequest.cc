@@ -124,6 +124,15 @@ void CreateNodeRequest::setBusinessInfo(const std::string &businessInfo) {
   setParameter(std::string("BusinessInfo"), businessInfo);
 }
 
+bool CreateNodeRequest::getDryRun() const {
+  return dryRun_;
+}
+
+void CreateNodeRequest::setDryRun(bool dryRun) {
+  dryRun_ = dryRun;
+  setParameter(std::string("DryRun"), dryRun ? "true" : "false");
+}
+
 bool CreateNodeRequest::getAutoPay() const {
   return autoPay_;
 }

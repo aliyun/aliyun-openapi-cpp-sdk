@@ -34,6 +34,15 @@ void ModifyInstanceAutoRenewalAttributeRequest::setResourceOwnerId(long resource
   setParameter(std::string("ResourceOwnerId"), std::to_string(resourceOwnerId));
 }
 
+std::string ModifyInstanceAutoRenewalAttributeRequest::getClientToken() const {
+  return clientToken_;
+}
+
+void ModifyInstanceAutoRenewalAttributeRequest::setClientToken(const std::string &clientToken) {
+  clientToken_ = clientToken;
+  setParameter(std::string("ClientToken"), clientToken);
+}
+
 std::string ModifyInstanceAutoRenewalAttributeRequest::getAccessKeyId() const {
   return accessKeyId_;
 }
@@ -68,6 +77,15 @@ std::string ModifyInstanceAutoRenewalAttributeRequest::getDBInstanceId() const {
 void ModifyInstanceAutoRenewalAttributeRequest::setDBInstanceId(const std::string &dBInstanceId) {
   dBInstanceId_ = dBInstanceId;
   setParameter(std::string("DBInstanceId"), dBInstanceId);
+}
+
+bool ModifyInstanceAutoRenewalAttributeRequest::getDryRun() const {
+  return dryRun_;
+}
+
+void ModifyInstanceAutoRenewalAttributeRequest::setDryRun(bool dryRun) {
+  dryRun_ = dryRun;
+  setParameter(std::string("DryRun"), dryRun ? "true" : "false");
 }
 
 std::string ModifyInstanceAutoRenewalAttributeRequest::getResourceOwnerAccount() const {

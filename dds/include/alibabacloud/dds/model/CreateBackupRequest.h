@@ -46,6 +46,8 @@ public:
 	void setBackupMethod(const std::string &backupMethod);
 	long getBackupRetentionPeriod() const;
 	void setBackupRetentionPeriod(long backupRetentionPeriod);
+	std::string getComment() const;
+	void setComment(const std::string &comment);
 
 private:
 	long resourceOwnerId_;
@@ -56,6 +58,7 @@ private:
 	long ownerId_;
 	std::string backupMethod_;
 	long backupRetentionPeriod_;
+	std::string comment_;
 };
 } // namespace Model
 } // namespace Dds

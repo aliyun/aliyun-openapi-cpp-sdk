@@ -88,6 +88,15 @@ void RenewDBInstanceRequest::setPeriod(int period) {
   setParameter(std::string("Period"), std::to_string(period));
 }
 
+bool RenewDBInstanceRequest::getDryRun() const {
+  return dryRun_;
+}
+
+void RenewDBInstanceRequest::setDryRun(bool dryRun) {
+  dryRun_ = dryRun;
+  setParameter(std::string("DryRun"), dryRun ? "true" : "false");
+}
+
 bool RenewDBInstanceRequest::getAutoPay() const {
   return autoPay_;
 }

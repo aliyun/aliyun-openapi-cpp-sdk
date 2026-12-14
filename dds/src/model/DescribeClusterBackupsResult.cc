@@ -43,6 +43,8 @@ void DescribeClusterBackupsResult::parse(const std::string &payload)
 	for (auto valueClusterBackupsclusterBackup : allClusterBackupsNode)
 	{
 		ClusterBackup clusterBackupsObject;
+		if(!valueClusterBackupsclusterBackup["Comment"].isNull())
+			clusterBackupsObject.comment = valueClusterBackupsclusterBackup["Comment"].asString();
 		if(!valueClusterBackupsclusterBackup["ClusterBackupId"].isNull())
 			clusterBackupsObject.clusterBackupId = valueClusterBackupsclusterBackup["ClusterBackupId"].asString();
 		if(!valueClusterBackupsclusterBackup["ClusterBackupStartTime"].isNull())
@@ -83,6 +85,8 @@ void DescribeClusterBackupsResult::parse(const std::string &payload)
 				backupsObject.backupStartTime = valueClusterBackupsclusterBackupBackupsbackup["BackupStartTime"].asString();
 			if(!valueClusterBackupsclusterBackupBackupsbackup["BackupId"].isNull())
 				backupsObject.backupId = valueClusterBackupsclusterBackupBackupsbackup["BackupId"].asString();
+			if(!valueClusterBackupsclusterBackupBackupsbackup["HasSearchBackup"].isNull())
+				backupsObject.hasSearchBackup = valueClusterBackupsclusterBackupBackupsbackup["HasSearchBackup"].asString() == "true";
 			if(!valueClusterBackupsclusterBackupBackupsbackup["IsAvail"].isNull())
 				backupsObject.isAvail = valueClusterBackupsclusterBackupBackupsbackup["IsAvail"].asString();
 			if(!valueClusterBackupsclusterBackupBackupsbackup["BackupStatus"].isNull())

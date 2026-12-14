@@ -70,6 +70,15 @@ void DeleteNodeRequest::setNodeId(const std::string &nodeId) {
   setParameter(std::string("NodeId"), nodeId);
 }
 
+bool DeleteNodeRequest::getDryRun() const {
+  return dryRun_;
+}
+
+void DeleteNodeRequest::setDryRun(bool dryRun) {
+  dryRun_ = dryRun;
+  setParameter(std::string("DryRun"), dryRun ? "true" : "false");
+}
+
 std::string DeleteNodeRequest::getResourceOwnerAccount() const {
   return resourceOwnerAccount_;
 }

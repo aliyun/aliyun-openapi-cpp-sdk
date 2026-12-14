@@ -45,6 +45,8 @@ void DescribeBackupsResult::parse(const std::string &payload)
 		Backup backupsObject;
 		if(!valueBackupsBackup["BackupMethod"].isNull())
 			backupsObject.backupMethod = valueBackupsBackup["BackupMethod"].asString();
+		if(!valueBackupsBackup["Comment"].isNull())
+			backupsObject.comment = valueBackupsBackup["Comment"].asString();
 		if(!valueBackupsBackup["EngineVersion"].isNull())
 			backupsObject.engineVersion = valueBackupsBackup["EngineVersion"].asString();
 		if(!valueBackupsBackup["BackupIntranetDownloadURL"].isNull())
@@ -73,6 +75,8 @@ void DescribeBackupsResult::parse(const std::string &payload)
 			backupsObject.backupExpireTime = valueBackupsBackup["BackupExpireTime"].asString();
 		if(!valueBackupsBackup["BackupType"].isNull())
 			backupsObject.backupType = valueBackupsBackup["BackupType"].asString();
+		if(!valueBackupsBackup["HasSearchBackup"].isNull())
+			backupsObject.hasSearchBackup = valueBackupsBackup["HasSearchBackup"].asString() == "true";
 		if(!valueBackupsBackup["BackupScale"].isNull())
 			backupsObject.backupScale = valueBackupsBackup["BackupScale"].asString();
 		if(!valueBackupsBackup["BackupStatus"].isNull())

@@ -44,6 +44,8 @@ public:
 	void setBusinessInfo(const std::string &businessInfo);
 	int getPeriod() const;
 	void setPeriod(int period);
+	bool getDryRun() const;
+	void setDryRun(bool dryRun);
 	bool getAutoPay() const;
 	void setAutoPay(bool autoPay);
 	std::string getResourceOwnerAccount() const;
@@ -63,6 +65,7 @@ private:
 	std::string dBInstanceId_;
 	std::string businessInfo_;
 	int period_;
+	bool dryRun_;
 	bool autoPay_;
 	std::string resourceOwnerAccount_;
 	std::string ownerAccount_;

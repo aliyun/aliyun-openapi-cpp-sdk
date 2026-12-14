@@ -43,6 +43,15 @@ void RestartDBInstanceRequest::setNodeType(const std::string &nodeType) {
   setParameter(std::string("NodeType"), nodeType);
 }
 
+std::string RestartDBInstanceRequest::getClientToken() const {
+  return clientToken_;
+}
+
+void RestartDBInstanceRequest::setClientToken(const std::string &clientToken) {
+  clientToken_ = clientToken;
+  setParameter(std::string("ClientToken"), clientToken);
+}
+
 std::string RestartDBInstanceRequest::getAccessKeyId() const {
   return accessKeyId_;
 }
@@ -77,6 +86,15 @@ std::string RestartDBInstanceRequest::getNodeId() const {
 void RestartDBInstanceRequest::setNodeId(const std::string &nodeId) {
   nodeId_ = nodeId;
   setParameter(std::string("NodeId"), nodeId);
+}
+
+bool RestartDBInstanceRequest::getDryRun() const {
+  return dryRun_;
+}
+
+void RestartDBInstanceRequest::setDryRun(bool dryRun) {
+  dryRun_ = dryRun;
+  setParameter(std::string("DryRun"), dryRun ? "true" : "false");
 }
 
 std::string RestartDBInstanceRequest::getResourceOwnerAccount() const {

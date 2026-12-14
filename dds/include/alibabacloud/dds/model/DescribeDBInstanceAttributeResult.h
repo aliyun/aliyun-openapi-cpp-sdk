@@ -118,6 +118,7 @@ namespace AlibabaCloud
 						std::string nodeClass;
 						std::string nodeDescription;
 						std::string currentKernelVersion;
+						std::string drainStatus;
 						std::string nodeId;
 						int nodeStorage;
 						std::string connectString;
@@ -167,6 +168,7 @@ namespace AlibabaCloud
 					std::vector<DBInstance::MongosAttribute> mongosList;
 					std::string networkType;
 					std::string paymentType;
+					std::string originalEngineVersion;
 					std::string maintainStartTime;
 					bool burstingEnabled;
 					bool coldDataEnabled;

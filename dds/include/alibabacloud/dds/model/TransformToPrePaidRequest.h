@@ -32,6 +32,8 @@ public:
 	~TransformToPrePaidRequest();
 	long getResourceOwnerId() const;
 	void setResourceOwnerId(long resourceOwnerId);
+	std::string getClientToken() const;
+	void setClientToken(const std::string &clientToken);
 	std::string getCouponNo() const;
 	void setCouponNo(const std::string &couponNo);
 	std::string getAccessKeyId() const;
@@ -42,6 +44,8 @@ public:
 	void setPeriod(long period);
 	bool getAutoPay() const;
 	void setAutoPay(bool autoPay);
+	bool getDryRun() const;
+	void setDryRun(bool dryRun);
 	std::string getFromApp() const;
 	void setFromApp(const std::string &fromApp);
 	std::string getResourceOwnerAccount() const;
@@ -59,11 +63,13 @@ public:
 
 private:
 	long resourceOwnerId_;
+	std::string clientToken_;
 	std::string couponNo_;
 	std::string accessKeyId_;
 	std::string businessInfo_;
 	long period_;
 	bool autoPay_;
+	bool dryRun_;
 	std::string fromApp_;
 	std::string resourceOwnerAccount_;
 	std::string ownerAccount_;

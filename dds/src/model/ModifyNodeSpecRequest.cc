@@ -142,6 +142,15 @@ void ModifyNodeSpecRequest::setBusinessInfo(const std::string &businessInfo) {
   setParameter(std::string("BusinessInfo"), businessInfo);
 }
 
+bool ModifyNodeSpecRequest::getDryRun() const {
+  return dryRun_;
+}
+
+void ModifyNodeSpecRequest::setDryRun(bool dryRun) {
+  dryRun_ = dryRun;
+  setParameter(std::string("DryRun"), dryRun ? "true" : "false");
+}
+
 bool ModifyNodeSpecRequest::getAutoPay() const {
   return autoPay_;
 }

@@ -35,6 +35,7 @@ namespace AlibabaCloud
 				struct Backup
 				{
 					std::string backupMethod;
+					std::string comment;
 					std::string engineVersion;
 					std::string backupIntranetDownloadURL;
 					long backupSize;
@@ -49,6 +50,7 @@ namespace AlibabaCloud
 					std::string backupStartTime;
 					std::string backupExpireTime;
 					std::string backupType;
+					bool hasSearchBackup;
 					std::string backupScale;
 					std::string backupStatus;
 				};

@@ -60,6 +60,8 @@
 #include "model/DeleteGlobalSecurityIPGroupResult.h"
 #include "model/DeleteNodeRequest.h"
 #include "model/DeleteNodeResult.h"
+#include "model/DescribeAccountRolesRequest.h"
+#include "model/DescribeAccountRolesResult.h"
 #include "model/DescribeAccountsRequest.h"
 #include "model/DescribeAccountsResult.h"
 #include "model/DescribeActiveOperationMaintenanceConfigRequest.h"
@@ -126,6 +128,8 @@
 #include "model/DescribeDBInstancesResult.h"
 #include "model/DescribeDBInstancesOverviewRequest.h"
 #include "model/DescribeDBInstancesOverviewResult.h"
+#include "model/DescribeDatabasesRequest.h"
+#include "model/DescribeDatabasesResult.h"
 #include "model/DescribeErrorLogRecordsRequest.h"
 #include "model/DescribeErrorLogRecordsResult.h"
 #include "model/DescribeGlobalSecurityIPGroupRequest.h"
@@ -282,6 +286,8 @@
 #include "model/TagResourcesResult.h"
 #include "model/TransferClusterBackupRequest.h"
 #include "model/TransferClusterBackupResult.h"
+#include "model/TransformDBInstanceToEcsRequest.h"
+#include "model/TransformDBInstanceToEcsResult.h"
 #include "model/TransformInstanceChargeTypeRequest.h"
 #include "model/TransformInstanceChargeTypeResult.h"
 #include "model/TransformToPrePaidRequest.h"
@@ -358,6 +364,9 @@ namespace AlibabaCloud
 			typedef Outcome<Error, Model::DeleteNodeResult> DeleteNodeOutcome;
 			typedef std::future<DeleteNodeOutcome> DeleteNodeOutcomeCallable;
 			typedef std::function<void(const DdsClient*, const Model::DeleteNodeRequest&, const DeleteNodeOutcome&, const std::shared_ptr<const AsyncCallerContext>&)> DeleteNodeAsyncHandler;
+			typedef Outcome<Error, Model::DescribeAccountRolesResult> DescribeAccountRolesOutcome;
+			typedef std::future<DescribeAccountRolesOutcome> DescribeAccountRolesOutcomeCallable;
+			typedef std::function<void(const DdsClient*, const Model::DescribeAccountRolesRequest&, const DescribeAccountRolesOutcome&, const std::shared_ptr<const AsyncCallerContext>&)> DescribeAccountRolesAsyncHandler;
 			typedef Outcome<Error, Model::DescribeAccountsResult> DescribeAccountsOutcome;
 			typedef std::future<DescribeAccountsOutcome> DescribeAccountsOutcomeCallable;
 			typedef std::function<void(const DdsClient*, const Model::DescribeAccountsRequest&, const DescribeAccountsOutcome&, const std::shared_ptr<const AsyncCallerContext>&)> DescribeAccountsAsyncHandler;
@@ -457,6 +466,9 @@ namespace AlibabaCloud
 			typedef Outcome<Error, Model::DescribeDBInstancesOverviewResult> DescribeDBInstancesOverviewOutcome;
 			typedef std::future<DescribeDBInstancesOverviewOutcome> DescribeDBInstancesOverviewOutcomeCallable;
 			typedef std::function<void(const DdsClient*, const Model::DescribeDBInstancesOverviewRequest&, const DescribeDBInstancesOverviewOutcome&, const std::shared_ptr<const AsyncCallerContext>&)> DescribeDBInstancesOverviewAsyncHandler;
+			typedef Outcome<Error, Model::DescribeDatabasesResult> DescribeDatabasesOutcome;
+			typedef std::future<DescribeDatabasesOutcome> DescribeDatabasesOutcomeCallable;
+			typedef std::function<void(const DdsClient*, const Model::DescribeDatabasesRequest&, const DescribeDatabasesOutcome&, const std::shared_ptr<const AsyncCallerContext>&)> DescribeDatabasesAsyncHandler;
 			typedef Outcome<Error, Model::DescribeErrorLogRecordsResult> DescribeErrorLogRecordsOutcome;
 			typedef std::future<DescribeErrorLogRecordsOutcome> DescribeErrorLogRecordsOutcomeCallable;
 			typedef std::function<void(const DdsClient*, const Model::DescribeErrorLogRecordsRequest&, const DescribeErrorLogRecordsOutcome&, const std::shared_ptr<const AsyncCallerContext>&)> DescribeErrorLogRecordsAsyncHandler;
@@ -691,6 +703,9 @@ namespace AlibabaCloud
 			typedef Outcome<Error, Model::TransferClusterBackupResult> TransferClusterBackupOutcome;
 			typedef std::future<TransferClusterBackupOutcome> TransferClusterBackupOutcomeCallable;
 			typedef std::function<void(const DdsClient*, const Model::TransferClusterBackupRequest&, const TransferClusterBackupOutcome&, const std::shared_ptr<const AsyncCallerContext>&)> TransferClusterBackupAsyncHandler;
+			typedef Outcome<Error, Model::TransformDBInstanceToEcsResult> TransformDBInstanceToEcsOutcome;
+			typedef std::future<TransformDBInstanceToEcsOutcome> TransformDBInstanceToEcsOutcomeCallable;
+			typedef std::function<void(const DdsClient*, const Model::TransformDBInstanceToEcsRequest&, const TransformDBInstanceToEcsOutcome&, const std::shared_ptr<const AsyncCallerContext>&)> TransformDBInstanceToEcsAsyncHandler;
 			typedef Outcome<Error, Model::TransformInstanceChargeTypeResult> TransformInstanceChargeTypeOutcome;
 			typedef std::future<TransformInstanceChargeTypeOutcome> TransformInstanceChargeTypeOutcomeCallable;
 			typedef std::function<void(const DdsClient*, const Model::TransformInstanceChargeTypeRequest&, const TransformInstanceChargeTypeOutcome&, const std::shared_ptr<const AsyncCallerContext>&)> TransformInstanceChargeTypeAsyncHandler;
@@ -768,6 +783,9 @@ namespace AlibabaCloud
 			DeleteNodeOutcome deleteNode(const Model::DeleteNodeRequest &request)const;
 			void deleteNodeAsync(const Model::DeleteNodeRequest& request, const DeleteNodeAsyncHandler& handler, const std::shared_ptr<const AsyncCallerContext>& context = nullptr) const;
 			DeleteNodeOutcomeCallable deleteNodeCallable(const Model::DeleteNodeRequest& request) const;
+			DescribeAccountRolesOutcome describeAccountRoles(const Model::DescribeAccountRolesRequest &request)const;
+			void describeAccountRolesAsync(const Model::DescribeAccountRolesRequest& request, const DescribeAccountRolesAsyncHandler& handler, const std::shared_ptr<const AsyncCallerContext>& context = nullptr) const;
+			DescribeAccountRolesOutcomeCallable describeAccountRolesCallable(const Model::DescribeAccountRolesRequest& request) const;
 			DescribeAccountsOutcome describeAccounts(const Model::DescribeAccountsRequest &request)const;
 			void describeAccountsAsync(const Model::DescribeAccountsRequest& request, const DescribeAccountsAsyncHandler& handler, const std::shared_ptr<const AsyncCallerContext>& context = nullptr) const;
 			DescribeAccountsOutcomeCallable describeAccountsCallable(const Model::DescribeAccountsRequest& request) const;
@@ -867,6 +885,9 @@ namespace AlibabaCloud
 			DescribeDBInstancesOverviewOutcome describeDBInstancesOverview(const Model::DescribeDBInstancesOverviewRequest &request)const;
 			void describeDBInstancesOverviewAsync(const Model::DescribeDBInstancesOverviewRequest& request, const DescribeDBInstancesOverviewAsyncHandler& handler, const std::shared_ptr<const AsyncCallerContext>& context = nullptr) const;
 			DescribeDBInstancesOverviewOutcomeCallable describeDBInstancesOverviewCallable(const Model::DescribeDBInstancesOverviewRequest& request) const;
+			DescribeDatabasesOutcome describeDatabases(const Model::DescribeDatabasesRequest &request)const;
+			void describeDatabasesAsync(const Model::DescribeDatabasesRequest& request, const DescribeDatabasesAsyncHandler& handler, const std::shared_ptr<const AsyncCallerContext>& context = nullptr) const;
+			DescribeDatabasesOutcomeCallable describeDatabasesCallable(const Model::DescribeDatabasesRequest& request) const;
 			DescribeErrorLogRecordsOutcome describeErrorLogRecords(const Model::DescribeErrorLogRecordsRequest &request)const;
 			void describeErrorLogRecordsAsync(const Model::DescribeErrorLogRecordsRequest& request, const DescribeErrorLogRecordsAsyncHandler& handler, const std::shared_ptr<const AsyncCallerContext>& context = nullptr) const;
 			DescribeErrorLogRecordsOutcomeCallable describeErrorLogRecordsCallable(const Model::DescribeErrorLogRecordsRequest& request) const;
@@ -1101,6 +1122,9 @@ namespace AlibabaCloud
 			TransferClusterBackupOutcome transferClusterBackup(const Model::TransferClusterBackupRequest &request)const;
 			void transferClusterBackupAsync(const Model::TransferClusterBackupRequest& request, const TransferClusterBackupAsyncHandler& handler, const std::shared_ptr<const AsyncCallerContext>& context = nullptr) const;
 			TransferClusterBackupOutcomeCallable transferClusterBackupCallable(const Model::TransferClusterBackupRequest& request) const;
+			TransformDBInstanceToEcsOutcome transformDBInstanceToEcs(const Model::TransformDBInstanceToEcsRequest &request)const;
+			void transformDBInstanceToEcsAsync(const Model::TransformDBInstanceToEcsRequest& request, const TransformDBInstanceToEcsAsyncHandler& handler, const std::shared_ptr<const AsyncCallerContext>& context = nullptr) const;
+			TransformDBInstanceToEcsOutcomeCallable transformDBInstanceToEcsCallable(const Model::TransformDBInstanceToEcsRequest& request) const;
 			TransformInstanceChargeTypeOutcome transformInstanceChargeType(const Model::TransformInstanceChargeTypeRequest &request)const;
 			void transformInstanceChargeTypeAsync(const Model::TransformInstanceChargeTypeRequest& request, const TransformInstanceChargeTypeAsyncHandler& handler, const std::shared_ptr<const AsyncCallerContext>& context = nullptr) const;
 			TransformInstanceChargeTypeOutcomeCallable transformInstanceChargeTypeCallable(const Model::TransformInstanceChargeTypeRequest& request) const;

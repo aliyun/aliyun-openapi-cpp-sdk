@@ -54,6 +54,8 @@ public:
 	void setCommodityCode(const std::string &commodityCode);
 	long getOwnerId() const;
 	void setOwnerId(long ownerId);
+	bool getIgnoreExistingNodes() const;
+	void setIgnoreExistingNodes(bool ignoreExistingNodes);
 	std::string getDBInstances() const;
 	void setDBInstances(const std::string &dBInstances);
 	std::string getOrderType() const;
@@ -72,6 +74,7 @@ private:
 	std::string orderParamOut_;
 	std::string commodityCode_;
 	long ownerId_;
+	bool ignoreExistingNodes_;
 	std::string dBInstances_;
 	std::string orderType_;
 };

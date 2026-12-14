@@ -121,6 +121,8 @@ void DescribeDBInstanceAttributeResult::parse(const std::string &payload)
 			dBInstancesObject.networkType = valueDBInstancesDBInstance["NetworkType"].asString();
 		if(!valueDBInstancesDBInstance["PaymentType"].isNull())
 			dBInstancesObject.paymentType = valueDBInstancesDBInstance["PaymentType"].asString();
+		if(!valueDBInstancesDBInstance["OriginalEngineVersion"].isNull())
+			dBInstancesObject.originalEngineVersion = valueDBInstancesDBInstance["OriginalEngineVersion"].asString();
 		if(!valueDBInstancesDBInstance["MaintainStartTime"].isNull())
 			dBInstancesObject.maintainStartTime = valueDBInstancesDBInstance["MaintainStartTime"].asString();
 		if(!valueDBInstancesDBInstance["BurstingEnabled"].isNull())
@@ -331,6 +333,8 @@ void DescribeDBInstanceAttributeResult::parse(const std::string &payload)
 				shardListObject.nodeDescription = valueDBInstancesDBInstanceShardListShardAttribute["NodeDescription"].asString();
 			if(!valueDBInstancesDBInstanceShardListShardAttribute["CurrentKernelVersion"].isNull())
 				shardListObject.currentKernelVersion = valueDBInstancesDBInstanceShardListShardAttribute["CurrentKernelVersion"].asString();
+			if(!valueDBInstancesDBInstanceShardListShardAttribute["DrainStatus"].isNull())
+				shardListObject.drainStatus = valueDBInstancesDBInstanceShardListShardAttribute["DrainStatus"].asString();
 			if(!valueDBInstancesDBInstanceShardListShardAttribute["NodeId"].isNull())
 				shardListObject.nodeId = valueDBInstancesDBInstanceShardListShardAttribute["NodeId"].asString();
 			if(!valueDBInstancesDBInstanceShardListShardAttribute["NodeStorage"].isNull())

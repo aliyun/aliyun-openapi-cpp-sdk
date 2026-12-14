@@ -34,6 +34,15 @@ void TransformToPrePaidRequest::setResourceOwnerId(long resourceOwnerId) {
   setParameter(std::string("ResourceOwnerId"), std::to_string(resourceOwnerId));
 }
 
+std::string TransformToPrePaidRequest::getClientToken() const {
+  return clientToken_;
+}
+
+void TransformToPrePaidRequest::setClientToken(const std::string &clientToken) {
+  clientToken_ = clientToken;
+  setParameter(std::string("ClientToken"), clientToken);
+}
+
 std::string TransformToPrePaidRequest::getCouponNo() const {
   return couponNo_;
 }
@@ -77,6 +86,15 @@ bool TransformToPrePaidRequest::getAutoPay() const {
 void TransformToPrePaidRequest::setAutoPay(bool autoPay) {
   autoPay_ = autoPay;
   setParameter(std::string("AutoPay"), autoPay ? "true" : "false");
+}
+
+bool TransformToPrePaidRequest::getDryRun() const {
+  return dryRun_;
+}
+
+void TransformToPrePaidRequest::setDryRun(bool dryRun) {
+  dryRun_ = dryRun;
+  setParameter(std::string("DryRun"), dryRun ? "true" : "false");
 }
 
 std::string TransformToPrePaidRequest::getFromApp() const {

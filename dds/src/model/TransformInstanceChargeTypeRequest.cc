@@ -34,6 +34,15 @@ void TransformInstanceChargeTypeRequest::setResourceOwnerId(long resourceOwnerId
   setParameter(std::string("ResourceOwnerId"), std::to_string(resourceOwnerId));
 }
 
+std::string TransformInstanceChargeTypeRequest::getClientToken() const {
+  return clientToken_;
+}
+
+void TransformInstanceChargeTypeRequest::setClientToken(const std::string &clientToken) {
+  clientToken_ = clientToken;
+  setParameter(std::string("ClientToken"), clientToken);
+}
+
 std::string TransformInstanceChargeTypeRequest::getCouponNo() const {
   return couponNo_;
 }
@@ -77,6 +86,15 @@ bool TransformInstanceChargeTypeRequest::getAutoPay() const {
 void TransformInstanceChargeTypeRequest::setAutoPay(bool autoPay) {
   autoPay_ = autoPay;
   setParameter(std::string("AutoPay"), autoPay ? "true" : "false");
+}
+
+bool TransformInstanceChargeTypeRequest::getDryRun() const {
+  return dryRun_;
+}
+
+void TransformInstanceChargeTypeRequest::setDryRun(bool dryRun) {
+  dryRun_ = dryRun;
+  setParameter(std::string("DryRun"), dryRun ? "true" : "false");
 }
 
 std::string TransformInstanceChargeTypeRequest::getFromApp() const {

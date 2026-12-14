@@ -79,3 +79,12 @@ void DescribeKernelReleaseNotesRequest::setOwnerId(long ownerId) {
   setParameter(std::string("OwnerId"), std::to_string(ownerId));
 }
 
+std::string DescribeKernelReleaseNotesRequest::getCharacterType() const {
+  return characterType_;
+}
+
+void DescribeKernelReleaseNotesRequest::setCharacterType(const std::string &characterType) {
+  characterType_ = characterType;
+  setParameter(std::string("CharacterType"), characterType);
+}
+

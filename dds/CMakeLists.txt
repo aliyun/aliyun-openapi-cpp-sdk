@@ -59,6 +59,8 @@ set(dds_public_header_model
 	include/alibabacloud/dds/model/DeleteGlobalSecurityIPGroupResult.h
 	include/alibabacloud/dds/model/DeleteNodeRequest.h
 	include/alibabacloud/dds/model/DeleteNodeResult.h
+	include/alibabacloud/dds/model/DescribeAccountRolesRequest.h
+	include/alibabacloud/dds/model/DescribeAccountRolesResult.h
 	include/alibabacloud/dds/model/DescribeAccountsRequest.h
 	include/alibabacloud/dds/model/DescribeAccountsResult.h
 	include/alibabacloud/dds/model/DescribeActiveOperationMaintenanceConfigRequest.h
@@ -125,6 +127,8 @@ set(dds_public_header_model
 	include/alibabacloud/dds/model/DescribeDBInstancesResult.h
 	include/alibabacloud/dds/model/DescribeDBInstancesOverviewRequest.h
 	include/alibabacloud/dds/model/DescribeDBInstancesOverviewResult.h
+	include/alibabacloud/dds/model/DescribeDatabasesRequest.h
+	include/alibabacloud/dds/model/DescribeDatabasesResult.h
 	include/alibabacloud/dds/model/DescribeErrorLogRecordsRequest.h
 	include/alibabacloud/dds/model/DescribeErrorLogRecordsResult.h
 	include/alibabacloud/dds/model/DescribeGlobalSecurityIPGroupRequest.h
@@ -281,6 +285,8 @@ set(dds_public_header_model
 	include/alibabacloud/dds/model/TagResourcesResult.h
 	include/alibabacloud/dds/model/TransferClusterBackupRequest.h
 	include/alibabacloud/dds/model/TransferClusterBackupResult.h
+	include/alibabacloud/dds/model/TransformDBInstanceToEcsRequest.h
+	include/alibabacloud/dds/model/TransformDBInstanceToEcsResult.h
 	include/alibabacloud/dds/model/TransformInstanceChargeTypeRequest.h
 	include/alibabacloud/dds/model/TransformInstanceChargeTypeResult.h
 	include/alibabacloud/dds/model/TransformToPrePaidRequest.h
@@ -332,6 +338,8 @@ set(dds_src
 	src/model/DeleteGlobalSecurityIPGroupResult.cc
 	src/model/DeleteNodeRequest.cc
 	src/model/DeleteNodeResult.cc
+	src/model/DescribeAccountRolesRequest.cc
+	src/model/DescribeAccountRolesResult.cc
 	src/model/DescribeAccountsRequest.cc
 	src/model/DescribeAccountsResult.cc
 	src/model/DescribeActiveOperationMaintenanceConfigRequest.cc
@@ -398,6 +406,8 @@ set(dds_src
 	src/model/DescribeDBInstancesResult.cc
 	src/model/DescribeDBInstancesOverviewRequest.cc
 	src/model/DescribeDBInstancesOverviewResult.cc
+	src/model/DescribeDatabasesRequest.cc
+	src/model/DescribeDatabasesResult.cc
 	src/model/DescribeErrorLogRecordsRequest.cc
 	src/model/DescribeErrorLogRecordsResult.cc
 	src/model/DescribeGlobalSecurityIPGroupRequest.cc
@@ -554,6 +564,8 @@ set(dds_src
 	src/model/TagResourcesResult.cc
 	src/model/TransferClusterBackupRequest.cc
 	src/model/TransferClusterBackupResult.cc
+	src/model/TransformDBInstanceToEcsRequest.cc
+	src/model/TransformDBInstanceToEcsResult.cc
 	src/model/TransformInstanceChargeTypeRequest.cc
 	src/model/TransformInstanceChargeTypeResult.cc
 	src/model/TransformToPrePaidRequest.cc

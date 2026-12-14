@@ -88,6 +88,15 @@ void CreateDBInstanceRequest::setSrcRegion(const std::string &srcRegion) {
   setParameter(std::string("SrcRegion"), srcRegion);
 }
 
+bool CreateDBInstanceRequest::getTTLEnabled() const {
+  return tTLEnabled_;
+}
+
+void CreateDBInstanceRequest::setTTLEnabled(bool tTLEnabled) {
+  tTLEnabled_ = tTLEnabled;
+  setParameter(std::string("TTLEnabled"), tTLEnabled ? "true" : "false");
+}
+
 std::string CreateDBInstanceRequest::getStorageType() const {
   return storageType_;
 }
@@ -104,6 +113,15 @@ std::string CreateDBInstanceRequest::getResourceGroupId() const {
 void CreateDBInstanceRequest::setResourceGroupId(const std::string &resourceGroupId) {
   resourceGroupId_ = resourceGroupId;
   setParameter(std::string("ResourceGroupId"), resourceGroupId);
+}
+
+std::string CreateDBInstanceRequest::getMaintainStartTime() const {
+  return maintainStartTime_;
+}
+
+void CreateDBInstanceRequest::setMaintainStartTime(const std::string &maintainStartTime) {
+  maintainStartTime_ = maintainStartTime;
+  setParameter(std::string("MaintainStartTime"), maintainStartTime);
 }
 
 std::string CreateDBInstanceRequest::getDBInstanceDescription() const {
@@ -156,6 +174,15 @@ void CreateDBInstanceRequest::setPeriod(int period) {
   setParameter(std::string("Period"), std::to_string(period));
 }
 
+bool CreateDBInstanceRequest::getDryRun() const {
+  return dryRun_;
+}
+
+void CreateDBInstanceRequest::setDryRun(bool dryRun) {
+  dryRun_ = dryRun;
+  setParameter(std::string("DryRun"), dryRun ? "true" : "false");
+}
+
 std::string CreateDBInstanceRequest::getBackupId() const {
   return backupId_;
 }
@@ -181,6 +208,15 @@ long CreateDBInstanceRequest::getOwnerId() const {
 void CreateDBInstanceRequest::setOwnerId(long ownerId) {
   ownerId_ = ownerId;
   setParameter(std::string("OwnerId"), std::to_string(ownerId));
+}
+
+std::string CreateDBInstanceRequest::getMaintainEndTime() const {
+  return maintainEndTime_;
+}
+
+void CreateDBInstanceRequest::setMaintainEndTime(const std::string &maintainEndTime) {
+  maintainEndTime_ = maintainEndTime;
+  setParameter(std::string("MaintainEndTime"), maintainEndTime);
 }
 
 std::string CreateDBInstanceRequest::getDBInstanceClass() const {
@@ -235,6 +271,24 @@ std::string CreateDBInstanceRequest::getZoneId() const {
 void CreateDBInstanceRequest::setZoneId(const std::string &zoneId) {
   zoneId_ = zoneId;
   setParameter(std::string("ZoneId"), zoneId);
+}
+
+int CreateDBInstanceRequest::getSearchStorage() const {
+  return searchStorage_;
+}
+
+void CreateDBInstanceRequest::setSearchStorage(int searchStorage) {
+  searchStorage_ = searchStorage;
+  setParameter(std::string("SearchStorage"), std::to_string(searchStorage));
+}
+
+std::string CreateDBInstanceRequest::getSearchClass() const {
+  return searchClass_;
+}
+
+void CreateDBInstanceRequest::setSearchClass(const std::string &searchClass) {
+  searchClass_ = searchClass;
+  setParameter(std::string("SearchClass"), searchClass);
 }
 
 std::string CreateDBInstanceRequest::getClientToken() const {
@@ -388,6 +442,24 @@ bool CreateDBInstanceRequest::getEncrypted() const {
 void CreateDBInstanceRequest::setEncrypted(bool encrypted) {
   encrypted_ = encrypted;
   setParameter(std::string("Encrypted"), encrypted ? "true" : "false");
+}
+
+bool CreateDBInstanceRequest::getOpenSearch() const {
+  return openSearch_;
+}
+
+void CreateDBInstanceRequest::setOpenSearch(bool openSearch) {
+  openSearch_ = openSearch;
+  setParameter(std::string("OpenSearch"), openSearch ? "true" : "false");
+}
+
+int CreateDBInstanceRequest::getSearchCount() const {
+  return searchCount_;
+}
+
+void CreateDBInstanceRequest::setSearchCount(int searchCount) {
+  searchCount_ = searchCount;
+  setParameter(std::string("SearchCount"), std::to_string(searchCount));
 }
 
 std::string CreateDBInstanceRequest::getVpcId() const {

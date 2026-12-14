@@ -735,6 +735,42 @@ DdsClient::DeleteNodeOutcomeCallable DdsClient::deleteNodeCallable(const DeleteN
 	return task->get_future();
 }
 
+DdsClient::DescribeAccountRolesOutcome DdsClient::describeAccountRoles(const DescribeAccountRolesRequest &request) const
+{
+	auto endpointOutcome = endpointProvider_->getEndpoint();
+	if (!endpointOutcome.isSuccess())
+		return DescribeAccountRolesOutcome(endpointOutcome.error());
+
+	auto outcome = makeRequest(endpointOutcome.result(), request);
+
+	if (outcome.isSuccess())
+		return DescribeAccountRolesOutcome(DescribeAccountRolesResult(outcome.result()));
+	else
+		return DescribeAccountRolesOutcome(outcome.error());
+}
+
+void DdsClient::describeAccountRolesAsync(const DescribeAccountRolesRequest& request, const DescribeAccountRolesAsyncHandler& handler, const std::shared_ptr<const AsyncCallerContext>& context) const
+{
+	auto fn = [this, request, handler, context]()
+	{
+		handler(this, request, describeAccountRoles(request), context);
+	};
+
+	asyncExecute(new Runnable(fn));
+}
+
+DdsClient::DescribeAccountRolesOutcomeCallable DdsClient::describeAccountRolesCallable(const DescribeAccountRolesRequest &request) const
+{
+	auto task = std::make_shared<std::packaged_task<DescribeAccountRolesOutcome()>>(
+			[this, request]()
+			{
+			return this->describeAccountRoles(request);
+			});
+
+	asyncExecute(new Runnable([task]() { (*task)(); }));
+	return task->get_future();
+}
+
 DdsClient::DescribeAccountsOutcome DdsClient::describeAccounts(const DescribeAccountsRequest &request) const
 {
 	auto endpointOutcome = endpointProvider_->getEndpoint();
@@ -1917,6 +1953,42 @@ DdsClient::DescribeDBInstancesOverviewOutcomeCallable DdsClient::describeDBInsta
 			[this, request]()
 			{
 			return this->describeDBInstancesOverview(request);
+			});
+
+	asyncExecute(new Runnable([task]() { (*task)(); }));
+	return task->get_future();
+}
+
+DdsClient::DescribeDatabasesOutcome DdsClient::describeDatabases(const DescribeDatabasesRequest &request) const
+{
+	auto endpointOutcome = endpointProvider_->getEndpoint();
+	if (!endpointOutcome.isSuccess())
+		return DescribeDatabasesOutcome(endpointOutcome.error());
+
+	auto outcome = makeRequest(endpointOutcome.result(), request);
+
+	if (outcome.isSuccess())
+		return DescribeDatabasesOutcome(DescribeDatabasesResult(outcome.result()));
+	else
+		return DescribeDatabasesOutcome(outcome.error());
+}
+
+void DdsClient::describeDatabasesAsync(const DescribeDatabasesRequest& request, const DescribeDatabasesAsyncHandler& handler, const std::shared_ptr<const AsyncCallerContext>& context) const
+{
+	auto fn = [this, request, handler, context]()
+	{
+		handler(this, request, describeDatabases(request), context);
+	};
+
+	asyncExecute(new Runnable(fn));
+}
+
+DdsClient::DescribeDatabasesOutcomeCallable DdsClient::describeDatabasesCallable(const DescribeDatabasesRequest &request) const
+{
+	auto task = std::make_shared<std::packaged_task<DescribeDatabasesOutcome()>>(
+			[this, request]()
+			{
+			return this->describeDatabases(request);
 			});
 
 	asyncExecute(new Runnable([task]() { (*task)(); }));
@@ -4725,6 +4797,42 @@ DdsClient::TransferClusterBackupOutcomeCallable DdsClient::transferClusterBackup
 			[this, request]()
 			{
 			return this->transferClusterBackup(request);
+			});
+
+	asyncExecute(new Runnable([task]() { (*task)(); }));
+	return task->get_future();
+}
+
+DdsClient::TransformDBInstanceToEcsOutcome DdsClient::transformDBInstanceToEcs(const TransformDBInstanceToEcsRequest &request) const
+{
+	auto endpointOutcome = endpointProvider_->getEndpoint();
+	if (!endpointOutcome.isSuccess())
+		return TransformDBInstanceToEcsOutcome(endpointOutcome.error());
+
+	auto outcome = makeRequest(endpointOutcome.result(), request);
+
+	if (outcome.isSuccess())
+		return TransformDBInstanceToEcsOutcome(TransformDBInstanceToEcsResult(outcome.result()));
+	else
+		return TransformDBInstanceToEcsOutcome(outcome.error());
+}
+
+void DdsClient::transformDBInstanceToEcsAsync(const TransformDBInstanceToEcsRequest& request, const TransformDBInstanceToEcsAsyncHandler& handler, const std::shared_ptr<const AsyncCallerContext>& context) const
+{
+	auto fn = [this, request, handler, context]()
+	{
+		handler(this, request, transformDBInstanceToEcs(request), context);
+	};
+
+	asyncExecute(new Runnable(fn));
+}
+
+DdsClient::TransformDBInstanceToEcsOutcomeCallable DdsClient::transformDBInstanceToEcsCallable(const TransformDBInstanceToEcsRequest &request) const
+{
+	auto task = std::make_shared<std::packaged_task<TransformDBInstanceToEcsOutcome()>>(
+			[this, request]()
+			{
+			return this->transformDBInstanceToEcs(request);
 			});
 
 	asyncExecute(new Runnable([task]() { (*task)(); }));

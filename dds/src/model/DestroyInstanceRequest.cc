@@ -70,6 +70,15 @@ void DestroyInstanceRequest::setDBInstanceId(const std::string &dBInstanceId) {
   setParameter(std::string("DBInstanceId"), dBInstanceId);
 }
 
+bool DestroyInstanceRequest::getDryRun() const {
+  return dryRun_;
+}
+
+void DestroyInstanceRequest::setDryRun(bool dryRun) {
+  dryRun_ = dryRun;
+  setParameter(std::string("DryRun"), dryRun ? "true" : "false");
+}
+
 std::string DestroyInstanceRequest::getResourceOwnerAccount() const {
   return resourceOwnerAccount_;
 }

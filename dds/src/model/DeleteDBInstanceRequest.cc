@@ -61,6 +61,15 @@ void DeleteDBInstanceRequest::setDBInstanceId(const std::string &dBInstanceId) {
   setParameter(std::string("DBInstanceId"), dBInstanceId);
 }
 
+bool DeleteDBInstanceRequest::getDryRun() const {
+  return dryRun_;
+}
+
+void DeleteDBInstanceRequest::setDryRun(bool dryRun) {
+  dryRun_ = dryRun;
+  setParameter(std::string("DryRun"), dryRun ? "true" : "false");
+}
+
 std::string DeleteDBInstanceRequest::getResourceOwnerAccount() const {
   return resourceOwnerAccount_;
 }

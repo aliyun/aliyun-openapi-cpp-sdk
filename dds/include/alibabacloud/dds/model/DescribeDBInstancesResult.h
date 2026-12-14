@@ -63,6 +63,7 @@ namespace AlibabaCloud
 					std::string networkType;
 					std::string lastDowngradeTime;
 					int dBInstanceStorage;
+					std::string originalEngineVersion;
 					std::vector<DBInstance::Tag> tags;
 					std::string dBInstanceDescription;
 					std::string engine;

@@ -34,6 +34,15 @@ void ModifyDBInstanceConfigRequest::setResourceOwnerId(long resourceOwnerId) {
   setParameter(std::string("ResourceOwnerId"), std::to_string(resourceOwnerId));
 }
 
+std::string ModifyDBInstanceConfigRequest::getClientToken() const {
+  return clientToken_;
+}
+
+void ModifyDBInstanceConfigRequest::setClientToken(const std::string &clientToken) {
+  clientToken_ = clientToken;
+  setParameter(std::string("ClientToken"), clientToken);
+}
+
 std::string ModifyDBInstanceConfigRequest::getAccessKeyId() const {
   return accessKeyId_;
 }
@@ -59,6 +68,15 @@ std::string ModifyDBInstanceConfigRequest::getDBInstanceId() const {
 void ModifyDBInstanceConfigRequest::setDBInstanceId(const std::string &dBInstanceId) {
   dBInstanceId_ = dBInstanceId;
   setParameter(std::string("DBInstanceId"), dBInstanceId);
+}
+
+bool ModifyDBInstanceConfigRequest::getDryRun() const {
+  return dryRun_;
+}
+
+void ModifyDBInstanceConfigRequest::setDryRun(bool dryRun) {
+  dryRun_ = dryRun;
+  setParameter(std::string("DryRun"), dryRun ? "true" : "false");
 }
 
 std::string ModifyDBInstanceConfigRequest::getResourceOwnerAccount() const {

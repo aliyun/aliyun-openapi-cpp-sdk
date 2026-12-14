@@ -54,11 +54,13 @@ namespace AlibabaCloud
 						std::string backupSize;
 						std::string backupStartTime;
 						std::string backupId;
+						bool hasSearchBackup;
 						std::string isAvail;
 						ExtraInfo1 extraInfo1;
 						std::string backupStatus;
 						std::string backupName;
 					};
+					std::string comment;
 					std::string clusterBackupId;
 					std::string clusterBackupStartTime;
 					std::string progress;

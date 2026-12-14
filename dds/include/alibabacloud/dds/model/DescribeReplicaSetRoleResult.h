@@ -40,6 +40,7 @@ namespace AlibabaCloud
 					std::string connectionPort;
 					std::string networkType;
 					std::string expiredTime;
+					std::string iPAddress;
 					std::string roleId;
 				};
 

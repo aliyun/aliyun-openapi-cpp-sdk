@@ -34,6 +34,15 @@ void RestartNodeRequest::setResourceOwnerId(long resourceOwnerId) {
   setParameter(std::string("ResourceOwnerId"), std::to_string(resourceOwnerId));
 }
 
+std::string RestartNodeRequest::getClientToken() const {
+  return clientToken_;
+}
+
+void RestartNodeRequest::setClientToken(const std::string &clientToken) {
+  clientToken_ = clientToken;
+  setParameter(std::string("ClientToken"), clientToken);
+}
+
 std::string RestartNodeRequest::getRoleId() const {
   return roleId_;
 }
@@ -77,6 +86,15 @@ std::string RestartNodeRequest::getNodeId() const {
 void RestartNodeRequest::setNodeId(const std::string &nodeId) {
   nodeId_ = nodeId;
   setParameter(std::string("NodeId"), nodeId);
+}
+
+bool RestartNodeRequest::getDryRun() const {
+  return dryRun_;
+}
+
+void RestartNodeRequest::setDryRun(bool dryRun) {
+  dryRun_ = dryRun;
+  setParameter(std::string("DryRun"), dryRun ? "true" : "false");
 }
 
 std::string RestartNodeRequest::getResourceOwnerAccount() const {

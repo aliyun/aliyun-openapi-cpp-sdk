@@ -34,6 +34,15 @@ void SwitchDBInstanceHARequest::setResourceOwnerId(long resourceOwnerId) {
   setParameter(std::string("ResourceOwnerId"), std::to_string(resourceOwnerId));
 }
 
+std::string SwitchDBInstanceHARequest::getClientToken() const {
+  return clientToken_;
+}
+
+void SwitchDBInstanceHARequest::setClientToken(const std::string &clientToken) {
+  clientToken_ = clientToken;
+  setParameter(std::string("ClientToken"), clientToken);
+}
+
 std::string SwitchDBInstanceHARequest::getAccessKeyId() const {
   return accessKeyId_;
 }
@@ -77,6 +86,15 @@ std::string SwitchDBInstanceHARequest::getNodeId() const {
 void SwitchDBInstanceHARequest::setNodeId(const std::string &nodeId) {
   nodeId_ = nodeId;
   setParameter(std::string("NodeId"), nodeId);
+}
+
+bool SwitchDBInstanceHARequest::getDryRun() const {
+  return dryRun_;
+}
+
+void SwitchDBInstanceHARequest::setDryRun(bool dryRun) {
+  dryRun_ = dryRun;
+  setParameter(std::string("DryRun"), dryRun ? "true" : "false");
 }
 
 std::string SwitchDBInstanceHARequest::getResourceOwnerAccount() const {

@@ -55,6 +55,8 @@ void DescribeReplicaSetRoleResult::parse(const std::string &payload)
 			replicaSetsObject.networkType = valueReplicaSetsReplicaSet["NetworkType"].asString();
 		if(!valueReplicaSetsReplicaSet["ExpiredTime"].isNull())
 			replicaSetsObject.expiredTime = valueReplicaSetsReplicaSet["ExpiredTime"].asString();
+		if(!valueReplicaSetsReplicaSet["IPAddress"].isNull())
+			replicaSetsObject.iPAddress = valueReplicaSetsReplicaSet["IPAddress"].asString();
 		if(!valueReplicaSetsReplicaSet["RoleId"].isNull())
 			replicaSetsObject.roleId = valueReplicaSetsReplicaSet["RoleId"].asString();
 		replicaSets_.push_back(replicaSetsObject);

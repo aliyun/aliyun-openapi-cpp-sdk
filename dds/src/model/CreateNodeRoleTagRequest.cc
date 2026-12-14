@@ -34,6 +34,15 @@ void CreateNodeRoleTagRequest::setResourceOwnerId(long resourceOwnerId) {
   setParameter(std::string("ResourceOwnerId"), std::to_string(resourceOwnerId));
 }
 
+std::string CreateNodeRoleTagRequest::getClientToken() const {
+  return clientToken_;
+}
+
+void CreateNodeRoleTagRequest::setClientToken(const std::string &clientToken) {
+  clientToken_ = clientToken;
+  setParameter(std::string("ClientToken"), clientToken);
+}
+
 std::string CreateNodeRoleTagRequest::getShardList() const {
   return shardList_;
 }
@@ -59,6 +68,15 @@ std::string CreateNodeRoleTagRequest::getDBInstanceId() const {
 void CreateNodeRoleTagRequest::setDBInstanceId(const std::string &dBInstanceId) {
   dBInstanceId_ = dBInstanceId;
   setParameter(std::string("DBInstanceId"), dBInstanceId);
+}
+
+bool CreateNodeRoleTagRequest::getDryRun() const {
+  return dryRun_;
+}
+
+void CreateNodeRoleTagRequest::setDryRun(bool dryRun) {
+  dryRun_ = dryRun;
+  setParameter(std::string("DryRun"), dryRun ? "true" : "false");
 }
 
 std::string CreateNodeRoleTagRequest::getResourceOwnerAccount() const {

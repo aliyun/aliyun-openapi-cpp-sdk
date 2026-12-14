@@ -106,6 +106,15 @@ void CreateNodeBatchRequest::setBusinessInfo(const std::string &businessInfo) {
   setParameter(std::string("BusinessInfo"), businessInfo);
 }
 
+bool CreateNodeBatchRequest::getDryRun() const {
+  return dryRun_;
+}
+
+void CreateNodeBatchRequest::setDryRun(bool dryRun) {
+  dryRun_ = dryRun;
+  setParameter(std::string("DryRun"), dryRun ? "true" : "false");
+}
+
 bool CreateNodeBatchRequest::getAutoPay() const {
   return autoPay_;
 }

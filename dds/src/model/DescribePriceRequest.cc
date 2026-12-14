@@ -133,6 +133,15 @@ void DescribePriceRequest::setOwnerId(long ownerId) {
   setParameter(std::string("OwnerId"), std::to_string(ownerId));
 }
 
+bool DescribePriceRequest::getIgnoreExistingNodes() const {
+  return ignoreExistingNodes_;
+}
+
+void DescribePriceRequest::setIgnoreExistingNodes(bool ignoreExistingNodes) {
+  ignoreExistingNodes_ = ignoreExistingNodes;
+  setParameter(std::string("IgnoreExistingNodes"), ignoreExistingNodes ? "true" : "false");
+}
+
 std::string DescribePriceRequest::getDBInstances() const {
   return dBInstances_;
 }

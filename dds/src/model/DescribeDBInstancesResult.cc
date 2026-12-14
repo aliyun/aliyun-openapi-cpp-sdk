@@ -61,6 +61,8 @@ void DescribeDBInstancesResult::parse(const std::string &payload)
 			dBInstancesObject.lastDowngradeTime = valueDBInstancesDBInstance["LastDowngradeTime"].asString();
 		if(!valueDBInstancesDBInstance["DBInstanceStorage"].isNull())
 			dBInstancesObject.dBInstanceStorage = std::stoi(valueDBInstancesDBInstance["DBInstanceStorage"].asString());
+		if(!valueDBInstancesDBInstance["OriginalEngineVersion"].isNull())
+			dBInstancesObject.originalEngineVersion = valueDBInstancesDBInstance["OriginalEngineVersion"].asString();
 		if(!valueDBInstancesDBInstance["DBInstanceDescription"].isNull())
 			dBInstancesObject.dBInstanceDescription = valueDBInstancesDBInstance["DBInstanceDescription"].asString();
 		if(!valueDBInstancesDBInstance["Engine"].isNull())

@@ -56,6 +56,8 @@ public:
 	void setNodeId(const std::string &nodeId);
 	std::string getBusinessInfo() const;
 	void setBusinessInfo(const std::string &businessInfo);
+	bool getDryRun() const;
+	void setDryRun(bool dryRun);
 	bool getAutoPay() const;
 	void setAutoPay(bool autoPay);
 	std::string getFromApp() const;
@@ -91,6 +93,7 @@ private:
 	std::string switchTime_;
 	std::string nodeId_;
 	std::string businessInfo_;
+	bool dryRun_;
 	bool autoPay_;
 	std::string fromApp_;
 	std::string resourceOwnerAccount_;

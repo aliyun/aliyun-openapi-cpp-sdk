@@ -32,6 +32,8 @@ public:
 	~RestartNodeRequest();
 	long getResourceOwnerId() const;
 	void setResourceOwnerId(long resourceOwnerId);
+	std::string getClientToken() const;
+	void setClientToken(const std::string &clientToken);
 	std::string getRoleId() const;
 	void setRoleId(const std::string &roleId);
 	std::string getAccessKeyId() const;
@@ -42,6 +44,8 @@ public:
 	void setDBInstanceId(const std::string &dBInstanceId);
 	std::string getNodeId() const;
 	void setNodeId(const std::string &nodeId);
+	bool getDryRun() const;
+	void setDryRun(bool dryRun);
 	std::string getResourceOwnerAccount() const;
 	void setResourceOwnerAccount(const std::string &resourceOwnerAccount);
 	std::string getOwnerAccount() const;
@@ -51,11 +55,13 @@ public:
 
 private:
 	long resourceOwnerId_;
+	std::string clientToken_;
 	std::string roleId_;
 	std::string accessKeyId_;
 	std::string switchMode_;
 	std::string dBInstanceId_;
 	std::string nodeId_;
+	bool dryRun_;
 	std::string resourceOwnerAccount_;
 	std::string ownerAccount_;
 	long ownerId_;
