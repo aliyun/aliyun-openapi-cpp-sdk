@@ -237,6 +237,8 @@ set(quickbi-public_public_header_model
 	include/alibabacloud/quickbi-public/model/QueryTicketInfoResult.h
 	include/alibabacloud/quickbi-public/model/QueryUserByMobileAccountRequest.h
 	include/alibabacloud/quickbi-public/model/QueryUserByMobileAccountResult.h
+	include/alibabacloud/quickbi-public/model/QueryUserCreditUsageRequest.h
+	include/alibabacloud/quickbi-public/model/QueryUserCreditUsageResult.h
 	include/alibabacloud/quickbi-public/model/QueryUserGroupListByParentIdRequest.h
 	include/alibabacloud/quickbi-public/model/QueryUserGroupListByParentIdResult.h
 	include/alibabacloud/quickbi-public/model/QueryUserGroupMemberRequest.h
@@ -275,6 +277,8 @@ set(quickbi-public_public_header_model
 	include/alibabacloud/quickbi-public/model/SetDataLevelPermissionRuleConfigResult.h
 	include/alibabacloud/quickbi-public/model/SetDataLevelPermissionWhiteListRequest.h
 	include/alibabacloud/quickbi-public/model/SetDataLevelPermissionWhiteListResult.h
+	include/alibabacloud/quickbi-public/model/SetUserCreditLimitRequest.h
+	include/alibabacloud/quickbi-public/model/SetUserCreditLimitResult.h
 	include/alibabacloud/quickbi-public/model/SmartqAuthTransferRequest.h
 	include/alibabacloud/quickbi-public/model/SmartqAuthTransferResult.h
 	include/alibabacloud/quickbi-public/model/SmartqAuthorizeRequest.h
@@ -532,6 +536,8 @@ set(quickbi-public_src
 	src/model/QueryTicketInfoResult.cc
 	src/model/QueryUserByMobileAccountRequest.cc
 	src/model/QueryUserByMobileAccountResult.cc
+	src/model/QueryUserCreditUsageRequest.cc
+	src/model/QueryUserCreditUsageResult.cc
 	src/model/QueryUserGroupListByParentIdRequest.cc
 	src/model/QueryUserGroupListByParentIdResult.cc
 	src/model/QueryUserGroupMemberRequest.cc
@@ -570,6 +576,8 @@ set(quickbi-public_src
 	src/model/SetDataLevelPermissionRuleConfigResult.cc
 	src/model/SetDataLevelPermissionWhiteListRequest.cc
 	src/model/SetDataLevelPermissionWhiteListResult.cc
+	src/model/SetUserCreditLimitRequest.cc
+	src/model/SetUserCreditLimitResult.cc
 	src/model/SmartqAuthTransferRequest.cc
 	src/model/SmartqAuthTransferResult.cc
 	src/model/SmartqAuthorizeRequest.cc

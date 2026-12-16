@@ -238,6 +238,8 @@
 #include "model/QueryTicketInfoResult.h"
 #include "model/QueryUserByMobileAccountRequest.h"
 #include "model/QueryUserByMobileAccountResult.h"
+#include "model/QueryUserCreditUsageRequest.h"
+#include "model/QueryUserCreditUsageResult.h"
 #include "model/QueryUserGroupListByParentIdRequest.h"
 #include "model/QueryUserGroupListByParentIdResult.h"
 #include "model/QueryUserGroupMemberRequest.h"
@@ -276,6 +278,8 @@
 #include "model/SetDataLevelPermissionRuleConfigResult.h"
 #include "model/SetDataLevelPermissionWhiteListRequest.h"
 #include "model/SetDataLevelPermissionWhiteListResult.h"
+#include "model/SetUserCreditLimitRequest.h"
+#include "model/SetUserCreditLimitResult.h"
 #include "model/SmartqAuthTransferRequest.h"
 #include "model/SmartqAuthTransferResult.h"
 #include "model/SmartqAuthorizeRequest.h"
@@ -647,6 +651,9 @@ namespace AlibabaCloud
 			typedef Outcome<Error, Model::QueryUserByMobileAccountResult> QueryUserByMobileAccountOutcome;
 			typedef std::future<QueryUserByMobileAccountOutcome> QueryUserByMobileAccountOutcomeCallable;
 			typedef std::function<void(const Quickbi_publicClient*, const Model::QueryUserByMobileAccountRequest&, const QueryUserByMobileAccountOutcome&, const std::shared_ptr<const AsyncCallerContext>&)> QueryUserByMobileAccountAsyncHandler;
+			typedef Outcome<Error, Model::QueryUserCreditUsageResult> QueryUserCreditUsageOutcome;
+			typedef std::future<QueryUserCreditUsageOutcome> QueryUserCreditUsageOutcomeCallable;
+			typedef std::function<void(const Quickbi_publicClient*, const Model::QueryUserCreditUsageRequest&, const QueryUserCreditUsageOutcome&, const std::shared_ptr<const AsyncCallerContext>&)> QueryUserCreditUsageAsyncHandler;
 			typedef Outcome<Error, Model::QueryUserGroupListByParentIdResult> QueryUserGroupListByParentIdOutcome;
 			typedef std::future<QueryUserGroupListByParentIdOutcome> QueryUserGroupListByParentIdOutcomeCallable;
 			typedef std::function<void(const Quickbi_publicClient*, const Model::QueryUserGroupListByParentIdRequest&, const QueryUserGroupListByParentIdOutcome&, const std::shared_ptr<const AsyncCallerContext>&)> QueryUserGroupListByParentIdAsyncHandler;
@@ -704,6 +711,9 @@ namespace AlibabaCloud
 			typedef Outcome<Error, Model::SetDataLevelPermissionWhiteListResult> SetDataLevelPermissionWhiteListOutcome;
 			typedef std::future<SetDataLevelPermissionWhiteListOutcome> SetDataLevelPermissionWhiteListOutcomeCallable;
 			typedef std::function<void(const Quickbi_publicClient*, const Model::SetDataLevelPermissionWhiteListRequest&, const SetDataLevelPermissionWhiteListOutcome&, const std::shared_ptr<const AsyncCallerContext>&)> SetDataLevelPermissionWhiteListAsyncHandler;
+			typedef Outcome<Error, Model::SetUserCreditLimitResult> SetUserCreditLimitOutcome;
+			typedef std::future<SetUserCreditLimitOutcome> SetUserCreditLimitOutcomeCallable;
+			typedef std::function<void(const Quickbi_publicClient*, const Model::SetUserCreditLimitRequest&, const SetUserCreditLimitOutcome&, const std::shared_ptr<const AsyncCallerContext>&)> SetUserCreditLimitAsyncHandler;
 			typedef Outcome<Error, Model::SmartqAuthTransferResult> SmartqAuthTransferOutcome;
 			typedef std::future<SmartqAuthTransferOutcome> SmartqAuthTransferOutcomeCallable;
 			typedef std::function<void(const Quickbi_publicClient*, const Model::SmartqAuthTransferRequest&, const SmartqAuthTransferOutcome&, const std::shared_ptr<const AsyncCallerContext>&)> SmartqAuthTransferAsyncHandler;
@@ -1090,6 +1100,9 @@ namespace AlibabaCloud
 			QueryUserByMobileAccountOutcome queryUserByMobileAccount(const Model::QueryUserByMobileAccountRequest &request)const;
 			void queryUserByMobileAccountAsync(const Model::QueryUserByMobileAccountRequest& request, const QueryUserByMobileAccountAsyncHandler& handler, const std::shared_ptr<const AsyncCallerContext>& context = nullptr) const;
 			QueryUserByMobileAccountOutcomeCallable queryUserByMobileAccountCallable(const Model::QueryUserByMobileAccountRequest& request) const;
+			QueryUserCreditUsageOutcome queryUserCreditUsage(const Model::QueryUserCreditUsageRequest &request)const;
+			void queryUserCreditUsageAsync(const Model::QueryUserCreditUsageRequest& request, const QueryUserCreditUsageAsyncHandler& handler, const std::shared_ptr<const AsyncCallerContext>& context = nullptr) const;
+			QueryUserCreditUsageOutcomeCallable queryUserCreditUsageCallable(const Model::QueryUserCreditUsageRequest& request) const;
 			QueryUserGroupListByParentIdOutcome queryUserGroupListByParentId(const Model::QueryUserGroupListByParentIdRequest &request)const;
 			void queryUserGroupListByParentIdAsync(const Model::QueryUserGroupListByParentIdRequest& request, const QueryUserGroupListByParentIdAsyncHandler& handler, const std::shared_ptr<const AsyncCallerContext>& context = nullptr) const;
 			QueryUserGroupListByParentIdOutcomeCallable queryUserGroupListByParentIdCallable(const Model::QueryUserGroupListByParentIdRequest& request) const;
@@ -1147,6 +1160,9 @@ namespace AlibabaCloud
 			SetDataLevelPermissionWhiteListOutcome setDataLevelPermissionWhiteList(const Model::SetDataLevelPermissionWhiteListRequest &request)const;
 			void setDataLevelPermissionWhiteListAsync(const Model::SetDataLevelPermissionWhiteListRequest& request, const SetDataLevelPermissionWhiteListAsyncHandler& handler, const std::shared_ptr<const AsyncCallerContext>& context = nullptr) const;
 			SetDataLevelPermissionWhiteListOutcomeCallable setDataLevelPermissionWhiteListCallable(const Model::SetDataLevelPermissionWhiteListRequest& request) const;
+			SetUserCreditLimitOutcome setUserCreditLimit(const Model::SetUserCreditLimitRequest &request)const;
+			void setUserCreditLimitAsync(const Model::SetUserCreditLimitRequest& request, const SetUserCreditLimitAsyncHandler& handler, const std::shared_ptr<const AsyncCallerContext>& context = nullptr) const;
+			SetUserCreditLimitOutcomeCallable setUserCreditLimitCallable(const Model::SetUserCreditLimitRequest& request) const;
 			SmartqAuthTransferOutcome smartqAuthTransfer(const Model::SmartqAuthTransferRequest &request)const;
 			void smartqAuthTransferAsync(const Model::SmartqAuthTransferRequest& request, const SmartqAuthTransferAsyncHandler& handler, const std::shared_ptr<const AsyncCallerContext>& context = nullptr) const;
 			SmartqAuthTransferOutcomeCallable smartqAuthTransferCallable(const Model::SmartqAuthTransferRequest& request) const;

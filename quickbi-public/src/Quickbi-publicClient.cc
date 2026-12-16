@@ -3939,6 +3939,42 @@ Quickbi_publicClient::QueryUserByMobileAccountOutcomeCallable Quickbi_publicClie
 	return task->get_future();
 }
 
+Quickbi_publicClient::QueryUserCreditUsageOutcome Quickbi_publicClient::queryUserCreditUsage(const QueryUserCreditUsageRequest &request) const
+{
+	auto endpointOutcome = endpointProvider_->getEndpoint();
+	if (!endpointOutcome.isSuccess())
+		return QueryUserCreditUsageOutcome(endpointOutcome.error());
+
+	auto outcome = makeRequest(endpointOutcome.result(), request);
+
+	if (outcome.isSuccess())
+		return QueryUserCreditUsageOutcome(QueryUserCreditUsageResult(outcome.result()));
+	else
+		return QueryUserCreditUsageOutcome(outcome.error());
+}
+
+void Quickbi_publicClient::queryUserCreditUsageAsync(const QueryUserCreditUsageRequest& request, const QueryUserCreditUsageAsyncHandler& handler, const std::shared_ptr<const AsyncCallerContext>& context) const
+{
+	auto fn = [this, request, handler, context]()
+	{
+		handler(this, request, queryUserCreditUsage(request), context);
+	};
+
+	asyncExecute(new Runnable(fn));
+}
+
+Quickbi_publicClient::QueryUserCreditUsageOutcomeCallable Quickbi_publicClient::queryUserCreditUsageCallable(const QueryUserCreditUsageRequest &request) const
+{
+	auto task = std::make_shared<std::packaged_task<QueryUserCreditUsageOutcome()>>(
+			[this, request]()
+			{
+			return this->queryUserCreditUsage(request);
+			});
+
+	asyncExecute(new Runnable([task]() { (*task)(); }));
+	return task->get_future();
+}
+
 Quickbi_publicClient::QueryUserGroupListByParentIdOutcome Quickbi_publicClient::queryUserGroupListByParentId(const QueryUserGroupListByParentIdRequest &request) const
 {
 	auto endpointOutcome = endpointProvider_->getEndpoint();
@@ -4617,6 +4653,42 @@ Quickbi_publicClient::SetDataLevelPermissionWhiteListOutcomeCallable Quickbi_pub
 			[this, request]()
 			{
 			return this->setDataLevelPermissionWhiteList(request);
+			});
+
+	asyncExecute(new Runnable([task]() { (*task)(); }));
+	return task->get_future();
+}
+
+Quickbi_publicClient::SetUserCreditLimitOutcome Quickbi_publicClient::setUserCreditLimit(const SetUserCreditLimitRequest &request) const
+{
+	auto endpointOutcome = endpointProvider_->getEndpoint();
+	if (!endpointOutcome.isSuccess())
+		return SetUserCreditLimitOutcome(endpointOutcome.error());
+
+	auto outcome = makeRequest(endpointOutcome.result(), request);
+
+	if (outcome.isSuccess())
+		return SetUserCreditLimitOutcome(SetUserCreditLimitResult(outcome.result()));
+	else
+		return SetUserCreditLimitOutcome(outcome.error());
+}
+
+void Quickbi_publicClient::setUserCreditLimitAsync(const SetUserCreditLimitRequest& request, const SetUserCreditLimitAsyncHandler& handler, const std::shared_ptr<const AsyncCallerContext>& context) const
+{
+	auto fn = [this, request, handler, context]()
+	{
+		handler(this, request, setUserCreditLimit(request), context);
+	};
+
+	asyncExecute(new Runnable(fn));
+}
+
+Quickbi_publicClient::SetUserCreditLimitOutcomeCallable Quickbi_publicClient::setUserCreditLimitCallable(const SetUserCreditLimitRequest &request) const
+{
+	auto task = std::make_shared<std::packaged_task<SetUserCreditLimitOutcome()>>(
+			[this, request]()
+			{
+			return this->setUserCreditLimit(request);
 			});
 
 	asyncExecute(new Runnable([task]() { (*task)(); }));
