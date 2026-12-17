@@ -37,6 +37,7 @@ public:
   ParameterValueType queryParameter(const ParameterNameType &name) const;
   ParameterCollection queryParameters() const;
   using ServiceRequest::setContent;
+  using ServiceRequest::setProduct;
   void setDomain(const std::string &domain);
   void setHeaderParameter(const ParameterNameType &name,
                           const ParameterValueType &value);

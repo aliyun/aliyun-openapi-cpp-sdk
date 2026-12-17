@@ -18,6 +18,7 @@
 #define CORE_INCLUDE_ALIBABACLOUD_CORE_SERVICEREQUEST_H_
 
 #include "CoreExport.h"
+#include "SignatureVersion.h"
 #include "HttpRequest.h"
 #include "Url.h"
 #include <map>
@@ -31,6 +32,13 @@ public:
   typedef std::map<ParameterNameType, ParameterValueType> ParameterCollection;
 
   virtual ~ServiceRequest();
+  SignatureVersion signatureVersion() const;
+  void setSignatureVersion(SignatureVersion version);
+  // Remains accessible on generated models that have a business setSignatureVersion(string).
+  void setSysSignatureVersion(SignatureVersion version) { setSignatureVersion(version); }
+  std::string endpointSuffix() const;
+  void setEndpointSuffix(const std::string &suffix);
+
 
   const char *content() const;
   size_t contentSize() const;
@@ -83,6 +91,8 @@ protected:
   void setScheme(const std::string scheme);
 
 private:
+  SignatureVersion signatureVersion_ = SignatureVersion::Default;
+  std::string endpointSuffix_;
   char *content_;
   size_t contentSize_;
   ParameterCollection params_;

@@ -15,6 +15,7 @@
  */
 
 #include <algorithm>
+#include <alibabacloud/core/ModernSignatureComposer.h>
 #include <alibabacloud/core/AlibabaCloud.h>
 #include <alibabacloud/core/CommonClient.h>
 #include <alibabacloud/core/SimpleCredentialsProvider.h>
@@ -115,6 +116,13 @@ CommonClient::buildRoaHttpRequest(const std::string &endpoint,
                                   const CommonRequest &msg,
                                   HttpRequest::Method method) const {
   const Credentials credentials = credentialsProvider_->getCredentials();
+  if (ModernSignatureComposer::version(msg, configuration()) == SignatureVersion::V3 ||
+      ModernSignatureComposer::version(msg, configuration()) == SignatureVersion::V4) {
+    auto headers = msg.headers();
+    for (const auto &h : msg.headerParameters()) headers[h.first] = h.second;
+    return ModernSignatureComposer::build(endpoint, msg, method, credentials, configuration(), false, msg.queryParameters(), headers);
+  }
+
 
   Url url;
   if (msg.scheme().empty()) {
@@ -221,6 +229,13 @@ CommonClient::buildRpcHttpRequest(const std::string &endpoint,
                                   const CommonRequest &msg,
                                   HttpRequest::Method method) const {
   const Credentials credentials = credentialsProvider_->getCredentials();
+  if (ModernSignatureComposer::version(msg, configuration()) == SignatureVersion::V3 ||
+      ModernSignatureComposer::version(msg, configuration()) == SignatureVersion::V4) {
+    auto headers = msg.headers();
+    for (const auto &h : msg.headerParameters()) headers[h.first] = h.second;
+    return ModernSignatureComposer::build(endpoint, msg, method, credentials, configuration(), true, msg.queryParameters(), headers);
+  }
+
 
   Url url;
   if (msg.scheme().empty()) {
