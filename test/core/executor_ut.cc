@@ -1,3 +1,5 @@
+#include <chrono>
+#include <future>
 #include <iostream>
 #include <stdio.h>
 #include "gtest/gtest.h"
@@ -26,8 +28,26 @@ static void f2() {
    nbr |= 0x04;
 }
 
+TEST(Executor, immediateShutdownAndRestart) {
+  Executor executor;
+  for (int i = 0; i < 100; ++i) {
+    ASSERT_TRUE(executor.start());
+    executor.shutdown();
+    ASSERT_TRUE(executor.isShutdown());
+
+    ASSERT_TRUE(executor.start());
+    std::promise<void> called;
+    auto ready = called.get_future();
+    executor.execute(new Runnable([&called]() { called.set_value(); }));
+    auto status = ready.wait_for(std::chrono::seconds(2));
+    executor.shutdown();
+    ASSERT_EQ(std::future_status::ready, status);
+  }
+}
+
 // there should be no exception
   TEST(Executor, basic) {
+    nbr = 0;
     std::function<void()> func0(f0);
     std::function<void()> func1(f1);
     std::function<void()> func2(f2);
@@ -74,5 +94,6 @@ static void f2() {
     usleep(20000);
     // EXPECT_EQ(nbr, 0x07);
     e->shutdown();
+    delete e;
   }
 }
