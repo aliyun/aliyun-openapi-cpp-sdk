@@ -29,10 +29,12 @@ public:
   ~AssumeRoleRequest();
 
   int durationSeconds() const;
+  std::string externalId() const;
   std::string policy() const;
   std::string roleArn() const;
   std::string roleSessionName() const;
   void setDurationSeconds(int durationSeconds);
+  void setExternalId(const std::string &externalId);
   void setPolicy(const std::string &policy);
   void setRoleArn(const std::string &roleArn);
   void setRoleSessionName(const std::string &roleSessionName);

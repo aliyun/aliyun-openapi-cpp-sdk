@@ -2,7 +2,7 @@
 #include <cstdlib>
 #include <cstring>
 #include "gtest/gtest.h"
-#include "../utils.h"
+#include "../fixture.h"
 #include "alibabacloud/core/AlibabaCloud.h"
 #include "alibabacloud/core/CommonClient.h"
 #include "alibabacloud/core/HttpRequest.h"
@@ -11,14 +11,11 @@ using namespace AlibabaCloud;
 
 namespace {
   TEST(nlp, wordsegment) {
-    utUtils utils;
-    string key = utils.get_env("ENV_AccessKeyId");
-    string secret = utils.get_env("ENV_AccessKeySecret");
 
     AlibabaCloud::InitializeSdk();
     ClientConfiguration configuration("cn-shanghai");
 
-    CommonClient client(key, secret, configuration);
+    FixtureClient<CommonClient> client(key, secret, configuration);
     // create request and assign parameters
     CommonRequest request(CommonRequest::RoaPattern);
     request.setScheme("http");
@@ -27,24 +24,24 @@ namespace {
     request.setHttpMethod(HttpRequest::Post);
     const char * data = "{\"lang\":\"ZH\",\"text\":\"Iphone is a good choice 专用数据线\"}";
     request.setContent(data, strlen(data));
-    request.setHeaderParameter("Content-Type", "application/json;chrset=utf-8");
+    request.setHeaderParameter("Content-Type", "application/json;charset=utf-8");
     request.setVersion("2018-04-08");
+    client.path = "/nlp/api/wordsegment/general";
+    client.body = data;
+    const std::string expected = "{\"data\":[{\"id\":0,\"word\":\"Iphone\"},{\"id\":1,\"word\":\" \"},{\"id\":2,\"word\":\"is\"},{\"id\":3,\"word\":\" \"},{\"id\":4,\"word\":\"a\"},{\"id\":5,\"word\":\" \"},{\"id\":6,\"word\":\"good\"},{\"id\":7,\"word\":\" \"},{\"id\":8,\"word\":\"choice\"},{\"id\":9,\"word\":\" \"},{\"id\":10,\"word\":\"专用\"},{\"id\":11,\"word\":\"数据线\"}]}";
+    client.payload = expected;
     auto outcome = client.commonResponse(request);
     EXPECT_TRUE(outcome.error().errorCode().empty());
-    const std::string expected = "{\"data\":[{\"id\":0,\"word\":\"Iphone\"},{\"id\":1,\"word\":\" \"},{\"id\":2,\"word\":\"is\"},{\"id\":3,\"word\":\" \"},{\"id\":4,\"word\":\"a\"},{\"id\":5,\"word\":\" \"},{\"id\":6,\"word\":\"good\"},{\"id\":7,\"word\":\" \"},{\"id\":8,\"word\":\"choice\"},{\"id\":9,\"word\":\" \"},{\"id\":10,\"word\":\"专用\"},{\"id\":11,\"word\":\"数据线\"}]}";
     EXPECT_TRUE(outcome.result().payload() == expected);
     AlibabaCloud::ShutdownSdk();
   }
 
   TEST(nlp, wordsegment_error) {
-    utUtils utils;
-    string key = utils.get_env("ENV_AccessKeyId");
-    string secret = utils.get_env("ENV_AccessKeySecret");
 
     AlibabaCloud::InitializeSdk();
     ClientConfiguration configuration("cn-shanghai");
 
-    CommonClient client(key, secret, configuration);
+    FixtureClient<CommonClient> client(key, secret, configuration);
     // create request and assign parameters
     CommonRequest request(CommonRequest::RoaPattern);
     request.setScheme("http");
@@ -53,24 +50,25 @@ namespace {
     request.setHttpMethod(HttpRequest::Post);
     const char * data = "invlaid text";
     request.setContent(data, strlen(data));
-    request.setHeaderParameter("Content-Type", "application/json;chrset=utf-8");
+    request.setHeaderParameter("Content-Type", "application/json;charset=utf-8");
     request.setVersion("2018-04-08");
-    auto outcome = client.commonResponse(request);
+    client.path = "/nlp/api/wordsegment/general";
+    client.body = data;
     const string error = "{\"errorCode\":10007,\"errorMsg\":\"body json format invalid\"}";
+    client.payload = error;
+    client.status = 400;
+    auto outcome = client.commonResponse(request);
     EXPECT_TRUE(outcome.error().detail() == error);
     AlibabaCloud::ShutdownSdk();
   }
 
   TEST(nlp, wordsegmentClientTimeout) {
-    utUtils utils;
-    string key = utils.get_env("ENV_AccessKeyId");
-    string secret = utils.get_env("ENV_AccessKeySecret");
 
     AlibabaCloud::InitializeSdk();
     ClientConfiguration configuration("cn-shanghai");
     configuration.setConnectTimeout(1);
     configuration.setReadTimeout(123);
-    CommonClient client(key, secret, configuration);
+    FixtureClient<CommonClient> client(key, secret, configuration);
     // create request and assign parameters
     CommonRequest request(CommonRequest::RoaPattern);
     request.setScheme("http");
@@ -79,25 +77,26 @@ namespace {
     request.setHttpMethod(HttpRequest::Post);
     const char * data = "{\"lang\":\"ZH\",\"text\":\"Iphone is a good choice 专用数据线\"}";
     request.setContent(data, strlen(data));
-    request.setHeaderParameter("Content-Type", "application/json;chrset=utf-8");
+    request.setHeaderParameter("Content-Type", "application/json;charset=utf-8");
     request.setVersion("2018-04-08");
 
+    client.path = "/nlp/api/wordsegment/general";
+    client.body = data;
+    client.connect = 1;
+    client.read = 123;
     auto outcome = client.commonResponse(request);
     EXPECT_TRUE(outcome.error().errorCode() == "OperationTimeoutError");
-    EXPECT_TRUE(outcome.error().errorMessage().find("Timeout (connectTimeout: 1ms, readTimeout: 123ms) when connect or read") == 0);
+    EXPECT_EQ("fixture transport timeout", outcome.error().errorMessage());
     AlibabaCloud::ShutdownSdk();
   }
 
 
   TEST(nlp, wordsegmentRequestTimeout) {
-    utUtils utils;
-    string key = utils.get_env("ENV_AccessKeyId");
-    string secret = utils.get_env("ENV_AccessKeySecret");
 
     AlibabaCloud::InitializeSdk();
     ClientConfiguration configuration("cn-shanghai");
 
-    CommonClient client(key, secret, configuration);
+    FixtureClient<CommonClient> client(key, secret, configuration);
     // create request and assign parameters
     CommonRequest request(CommonRequest::RoaPattern);
     request.setScheme("http");
@@ -108,25 +107,26 @@ namespace {
     request.setHttpMethod(HttpRequest::Post);
     const char * data = "{\"lang\":\"ZH\",\"text\":\"Iphone is a good choice 专用数据线\"}";
     request.setContent(data, strlen(data));
-    request.setHeaderParameter("Content-Type", "application/json;chrset=utf-8");
+    request.setHeaderParameter("Content-Type", "application/json;charset=utf-8");
     request.setVersion("2018-04-08");
 
+    client.path = "/nlp/api/wordsegment/general";
+    client.body = data;
+    client.connect = 11;
+    client.read = 213;
     auto outcome = client.commonResponse(request);
     EXPECT_TRUE(outcome.error().errorCode() == "OperationTimeoutError");
-    EXPECT_TRUE(outcome.error().errorMessage().find("Timeout (connectTimeout: 11ms, readTimeout: 213ms) when connect or read") == 0);
+    EXPECT_EQ("fixture transport timeout", outcome.error().errorMessage());
     AlibabaCloud::ShutdownSdk();
   }
 
   TEST(nlp, wordsegmentClientRequestTimeout) {
-    utUtils utils;
-    string key = utils.get_env("ENV_AccessKeyId");
-    string secret = utils.get_env("ENV_AccessKeySecret");
 
     AlibabaCloud::InitializeSdk();
     ClientConfiguration configuration("cn-shanghai");
     configuration.setConnectTimeout(1);
     configuration.setReadTimeout(123);
-    CommonClient client(key, secret, configuration);
+    FixtureClient<CommonClient> client(key, secret, configuration);
     // create request and assign parameters
     CommonRequest request(CommonRequest::RoaPattern);
     request.setScheme("http");
@@ -137,12 +137,16 @@ namespace {
     request.setHttpMethod(HttpRequest::Post);
     const char * data = "{\"lang\":\"ZH\",\"text\":\"Iphone is a good choice 专用数据线\"}";
     request.setContent(data, strlen(data));
-    request.setHeaderParameter("Content-Type", "application/json;chrset=utf-8");
+    request.setHeaderParameter("Content-Type", "application/json;charset=utf-8");
     request.setVersion("2018-04-08");
 
+    client.path = "/nlp/api/wordsegment/general";
+    client.body = data;
+    client.connect = 11;
+    client.read = 213;
     auto outcome = client.commonResponse(request);
     EXPECT_TRUE(outcome.error().errorCode() == "OperationTimeoutError");
-    EXPECT_TRUE(outcome.error().errorMessage().find("Timeout (connectTimeout: 11ms, readTimeout: 213ms) when connect or read") == 0);
+    EXPECT_EQ("fixture transport timeout", outcome.error().errorMessage());
     AlibabaCloud::ShutdownSdk();
   }
 }

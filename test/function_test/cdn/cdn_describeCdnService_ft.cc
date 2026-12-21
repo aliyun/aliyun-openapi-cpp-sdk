@@ -1,28 +1,19 @@
-#include <iostream>
-#include "../utils.h"
-#include "gtest/gtest.h"
-#include "alibabacloud/core/AlibabaCloud.h"
-#include "alibabacloud/cdn/CdnClient.h"
+#include "../fixture.h"
+#include <alibabacloud/cdn/model/DescribeCdnServiceRequest.h>
+#include <alibabacloud/cdn/model/DescribeCdnServiceResult.h>
 
-using namespace std;
 using namespace AlibabaCloud;
 using namespace AlibabaCloud::Cdn;
 
-namespace
-{
-TEST(cdn, describeCdnService)
-{
-  utUtils utils;
-  string key = utils.get_env("ENV_AccessKeyId");
-  string secret = utils.get_env("ENV_AccessKeySecret");
-  string uid = utils.get_env("ENV_TEST_UID");
-  InitializeSdk();
-  // ClientConfiguration configuration("cn-hangzhou");
-  // CdnClient client(key, secret, configuration);
-  // Model::DescribeCdnServiceRequest request;
-  // CdnClient::DescribeCdnServiceOutcome outcome = client.describeCdnService(request);
-
-  // EXPECT_NO_THROW();
-  ShutdownSdk();
+namespace {
+TEST(cdn, describeCdnService) {
+  RpcFixture client("cdn");
+  client.action = "DescribeCdnService";
+  client.payload = R"({"InternetChargeType":"PayByTraffic"})";
+  Model::DescribeCdnServiceRequest request;
+  auto outcome = client.send(request);
+  ASSERT_TRUE(outcome.isSuccess());
+  Model::DescribeCdnServiceResult result(outcome.result());
+  EXPECT_EQ("PayByTraffic", result.getInternetChargeType());
 }
 } // namespace

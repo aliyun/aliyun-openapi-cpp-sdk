@@ -10,11 +10,8 @@ endif()
 
 include_directories("../../../core/include/")
 
-link_directories(${CMAKE_SOURCE_DIR}/ft_build/lib)
 
 add_executable(nlp_ft nlp_wordsegment_ft.cc)
-target_link_libraries(nlp_ft alibabacloud-sdk-core)
-
 target_link_libraries(nlp_ft core gtest gmock_main)
 
 set_target_properties(nlp_ft

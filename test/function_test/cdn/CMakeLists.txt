@@ -6,15 +6,14 @@ if(CMAKE_HOST_WIN32)
     link_directories("C:\\Program Files (x86)\\alibabacloud-sdk\\lib")
 endif()
 
-# note ft_build is the dir you build sdk
-
 include_directories("../../../core/include/")
 include_directories("../../../cdn/include/")
-link_directories(${CMAKE_SOURCE_DIR}/ft_build/lib)
 
-add_executable(cdn_ft cdn_describeCdnService_ft.cc)
-target_link_libraries(cdn_ft alibabacloud-sdk-core alibabacloud-sdk-cdn)
-
+add_executable(cdn_ft
+  cdn_describeCdnService_ft.cc
+  ../../../cdn/src/model/DescribeCdnServiceRequest.cc
+  ../../../cdn/src/model/DescribeCdnServiceResult.cc
+)
 target_link_libraries(cdn_ft core gtest gmock_main)
 
 set_target_properties(cdn_ft

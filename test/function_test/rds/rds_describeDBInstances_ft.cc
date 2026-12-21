@@ -1,28 +1,21 @@
-#include <iostream>
-#include "../utils.h"
-#include "gtest/gtest.h"
-#include "alibabacloud/core/AlibabaCloud.h"
-#include "alibabacloud/rds/RdsClient.h"
+#include "../fixture.h"
+#include <alibabacloud/rds/model/DescribeDBInstancesRequest.h>
+#include <alibabacloud/rds/model/DescribeDBInstancesResult.h>
 
-using namespace std;
 using namespace AlibabaCloud;
 using namespace AlibabaCloud::Rds;
 
 namespace {
-  TEST(rds, describeDBInstances) {
-    utUtils utils;
-    string key = utils.get_env("ENV_AccessKeyId");
-    string secret = utils.get_env("ENV_AccessKeySecret");
-    InitializeSdk();
-    // ClientConfiguration configuration("cn-hangzhou");
-    // RdsClient client(key, secret, configuration);
-    // Model::DescribeDBInstancesRequest request;
-    // request.setPageSize(10);
-    // auto outcome = client.describeDBInstances(request);
-    // EXPECT_TRUE(outcome.isSuccess());
-    // EXPECT_TRUE(outcome.error().errorCode().empty());
-    // EXPECT_TRUE(outcome.result().getTotalRecordCount() >= 0);
-    // EXPECT_NO_THROW();
-    ShutdownSdk();
-  }
+TEST(rds, describeDBInstances) {
+  RpcFixture client("rds");
+  client.action = "DescribeDBInstances";
+  client.payload = R"({"TotalRecordCount":3})";
+  Model::DescribeDBInstancesRequest request;
+  request.setPageSize(10);
+  client.query = "PageSize=10";
+  auto outcome = client.send(request);
+  ASSERT_TRUE(outcome.isSuccess());
+  Model::DescribeDBInstancesResult result(outcome.result());
+  EXPECT_EQ(3, result.getTotalRecordCount());
 }
+} // namespace

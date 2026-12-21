@@ -6,16 +6,14 @@ if(CMAKE_HOST_WIN32)
     link_directories("C:\\Program Files (x86)\\alibabacloud-sdk\\lib")
 endif()
 
-# note ft_build is the dir you build sdk
-
 include_directories("../../../core/include/")
 include_directories("../../../cs/include/")
-link_directories(${CMAKE_SOURCE_DIR}/ft_build/lib)
 
-
-add_executable(cs_ft cs_describetemplates_ut.cc)
-target_link_libraries(cs_ft alibabacloud-sdk-core alibabacloud-sdk-cs)
-
+add_executable(cs_ft
+  cs_describetemplates_ut.cc
+  ../../../cs/src/model/DescribeClustersRequest.cc
+  ../../../cs/src/model/DescribeClustersResult.cc
+)
 target_link_libraries(cs_ft core gtest gmock_main)
 
 set_target_properties(cs_ft
