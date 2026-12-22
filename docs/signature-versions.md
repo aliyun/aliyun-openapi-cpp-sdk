@@ -23,7 +23,9 @@ configuration.setEndpointSuffix("example.test"); // configure before constructin
 
 For generated models with a business `setSignatureVersion(string)` method, select the signing protocol with `request.setSysSignatureVersion(SignatureVersion::V4)` instead. The business setter remains unchanged.
 
-Generated product clients use the same `ClientConfiguration` switch. A request's default `SignatureVersion::Default` inherits the client setting; an explicit request version overrides it. Set a raw body with `setContent(data, size)` on Common requests, or use the product request's existing body setters. New fields, headers and payloads survive request copying for asynchronous/callable requests. libcurl uses explicit byte lengths for binary payloads, including embedded NUL bytes.
+Generated product clients use the same `ClientConfiguration` switch. A request's default `SignatureVersion::Default` inherits the client setting; an explicit request version overrides it. Set a raw body with `setContent(data, size)` on Common requests, or use the product request's existing body setters. Signature options, headers and payloads survive request copying for asynchronous/callable requests. libcurl uses explicit byte lengths for binary payloads, including embedded NUL bytes.
+
+The ABI regression in `test/abi/verify.py` builds a legacy application and generated product SDK with the baseline headers and shared library. It repeats their V1 calls after replacing just the Core library, then runs a new caller with both V3 and V4.
 
 Both versions use HMAC-SHA256. V4 derives a signing key for the UTC date, signing region and **case-sensitive product code**. Explicitly selecting a version does not enable automatic fallback. The existing default RPC/ROA protocol and existing legacy signer configuration remain unchanged.
 

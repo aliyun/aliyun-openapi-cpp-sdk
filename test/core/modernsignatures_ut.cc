@@ -9,6 +9,7 @@
 #include <alibabacloud/core/Utils.h>
 #include <fstream>
 #include <iterator>
+#include <new>
 #include <stdexcept>
 
 using namespace AlibabaCloud;
@@ -130,6 +131,48 @@ TEST(ModernSignatures, CopyAndMovePreserveAsyncRequestConfigurationAndBody) {
     EXPECT_EQ(HttpRequest::Post, r->method()); EXPECT_EQ(original.bodyParameters(), r->bodyParameters()); EXPECT_EQ(original.headers(), r->headers());
     EXPECT_EQ(payload, std::string(r->content(), r->contentSize()));
   }
+}
+
+TEST(ModernSignatures, SignatureOptionsFollowObjectLifetime) {
+  alignas(ClientConfiguration) unsigned char configStorage[sizeof(ClientConfiguration)];
+  auto *config = new (configStorage) ClientConfiguration("test-region-1");
+  config->setSignatureVersion(SignatureVersion::V4);
+  config->setEndpointSuffix("example.test");
+  ClientConfiguration copied(*config), assigned;
+  assigned = std::move(copied); // ClientConfiguration has value-copy semantics for rvalues.
+  EXPECT_EQ(SignatureVersion::V4, assigned.signatureVersion());
+  EXPECT_EQ("example.test", assigned.endpointSuffix());
+  config->~ClientConfiguration();
+  config = new (configStorage) ClientConfiguration;
+  EXPECT_EQ(SignatureVersion::V1, config->signatureVersion());
+  EXPECT_TRUE(config->endpointSuffix().empty());
+  assigned = *config;
+  EXPECT_EQ(SignatureVersion::V1, assigned.signatureVersion());
+  EXPECT_TRUE(assigned.endpointSuffix().empty());
+  config->~ClientConfiguration();
+
+  struct Request : ServiceRequest {
+    Request() : ServiceRequest("FixtureProduct", "2023-01-01") {}
+  };
+  alignas(Request) unsigned char requestStorage[sizeof(Request)];
+  auto *request = new (requestStorage) Request;
+  request->setSignatureVersion(SignatureVersion::V3);
+  request->setEndpointSuffix("example.test");
+  Request moved(std::move(*request)), moveAssigned;
+  moveAssigned = std::move(moved);
+  EXPECT_EQ(SignatureVersion::V3, moveAssigned.signatureVersion());
+  EXPECT_EQ("example.test", moveAssigned.endpointSuffix());
+  EXPECT_EQ(SignatureVersion::Default, request->signatureVersion());
+  EXPECT_EQ(SignatureVersion::Default, moved.signatureVersion());
+  request->setSignatureVersion(SignatureVersion::V4);
+  request->~Request();
+  request = new (requestStorage) Request;
+  EXPECT_EQ(SignatureVersion::Default, request->signatureVersion());
+  EXPECT_TRUE(request->endpointSuffix().empty());
+  *request = moveAssigned;
+  EXPECT_EQ(SignatureVersion::V3, request->signatureVersion());
+  EXPECT_EQ("example.test", request->endpointSuffix());
+  request->~Request();
 }
 
 class BusinessSignatureRequest : public FixtureRpcRequest {

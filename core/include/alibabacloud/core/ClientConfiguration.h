@@ -30,6 +30,8 @@ class ALIBABACLOUD_CORE_EXPORT ClientConfiguration {
 public:
   explicit ClientConfiguration(const std::string &regionId = "cn-hangzhou",
                                const NetworkProxy &proxy = NetworkProxy());
+  ClientConfiguration(const ClientConfiguration &other);
+  ClientConfiguration &operator=(const ClientConfiguration &other);
   ~ClientConfiguration();
   SignatureVersion signatureVersion() const;
   void setSignatureVersion(SignatureVersion version);
@@ -53,8 +55,6 @@ public:
   void setRejectUnauthorized(const bool rejectUnauthorized);
 
 private:
-  SignatureVersion signatureVersion_ = SignatureVersion::V1;
-  std::string endpointSuffix_;
   std::string endpoint_;
   NetworkProxy proxy_;
   std::string regionId_;

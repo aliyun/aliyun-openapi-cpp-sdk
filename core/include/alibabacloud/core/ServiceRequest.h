@@ -91,8 +91,6 @@ protected:
   void setScheme(const std::string scheme);
 
 private:
-  SignatureVersion signatureVersion_ = SignatureVersion::Default;
-  std::string endpointSuffix_;
   char *content_;
   size_t contentSize_;
   ParameterCollection params_;

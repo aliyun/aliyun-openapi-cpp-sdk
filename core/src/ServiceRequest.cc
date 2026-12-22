@@ -17,8 +17,10 @@
 #include <alibabacloud/core/AlibabaCloud.h>
 #include <alibabacloud/core/ServiceRequest.h>
 #include <alibabacloud/core/Utils.h>
+#include "SignatureOptionsStore.h"
 
 namespace AlibabaCloud {
+using RequestOptions = Detail::SignatureOptionsStore<ServiceRequest, SignatureVersion::Default>;
 
 ServiceRequest::ServiceRequest(const std::string &product,
                                const std::string &version)
@@ -52,8 +54,7 @@ ServiceRequest &ServiceRequest::operator=(const ServiceRequest &other) {
     method_ = other.method_;
     connectTimeout_ = other.connectTimeout_;
     readTimeout_ = other.readTimeout_;
-    signatureVersion_ = other.signatureVersion_;
-    endpointSuffix_ = other.endpointSuffix_;
+    RequestOptions::instance().copy(this, &other);
   }
   return *this;
 }
@@ -75,13 +76,13 @@ ServiceRequest &ServiceRequest::operator=(ServiceRequest &&other) {
     method_ = other.method_;
     connectTimeout_ = other.connectTimeout_;
     readTimeout_ = other.readTimeout_;
-    signatureVersion_ = other.signatureVersion_;
-    endpointSuffix_ = std::move(other.endpointSuffix_);
+    RequestOptions::instance().copy(this, &other, true);
   }
   return *this;
 }
 
 ServiceRequest::~ServiceRequest() {
+  RequestOptions::instance().erase(this);
   if (content_)
     delete[] content_;
 }
@@ -221,9 +222,17 @@ ServiceRequest::ParameterCollection ServiceRequest::headers() const {
   return headers_;
 }
 
-SignatureVersion ServiceRequest::signatureVersion() const { return signatureVersion_; }
-void ServiceRequest::setSignatureVersion(SignatureVersion version) { signatureVersion_ = version; }
-std::string ServiceRequest::endpointSuffix() const { return endpointSuffix_; }
-void ServiceRequest::setEndpointSuffix(const std::string &suffix) { endpointSuffix_ = suffix; }
+SignatureVersion ServiceRequest::signatureVersion() const {
+  return RequestOptions::instance().get(this).version;
+}
+void ServiceRequest::setSignatureVersion(SignatureVersion version) {
+  RequestOptions::instance().setVersion(this, version);
+}
+std::string ServiceRequest::endpointSuffix() const {
+  return RequestOptions::instance().get(this).suffix;
+}
+void ServiceRequest::setEndpointSuffix(const std::string &suffix) {
+  RequestOptions::instance().setSuffix(this, suffix);
+}
 
 } // namespace AlibabaCloud
