@@ -108,17 +108,16 @@ TEST(EndpointProvider, mock_remote_error) {
 }
 
 TEST(EndpointProvider, serial_02) {
-  utUtils utils;
-  string key = utils.get_env("ENV_AccessKeyId");
-  string secret = utils.get_env("ENV_AccessKeySecret");
-
-  Credentials credentials(key, secret);
+  Credentials credentials("fixture-key", "fixture-secret");
   ClientConfiguration configuration("cn-hangzhou");
   EndpointProvider ep(credentials, configuration, "cn-hangzhou", "arms", "arms");
   EndpointProvider::EndpointOutcome out = ep.getEndpoint();
   EXPECT_EQ("arms.cn-hangzhou.aliyuncs.com", out.result());
 
-  EndpointProvider p1(credentials, configuration, "cn-shanghai", "fake-ecs", "fake-ecs");
+  // Test propagation of the Location error without requiring account credentials in unit tests.
+  mockEndpointProvider p1(credentials, configuration, "cn-shanghai", "fake-ecs", "fake-ecs");
+  LocationClient::DescribeEndpointsOutcome invalidProduct(Error("InvalidProduct", "Prodcut[fake-ecs] does not exist."));
+  EXPECT_CALL(p1, describeEndpoints(_)).WillOnce(::testing::Return(invalidProduct));
   EndpointProvider::EndpointOutcome out1 = p1.getEndpoint();
   EXPECT_EQ("InvalidProduct", out1.error().errorCode());
   EXPECT_EQ("Prodcut[fake-ecs] does not exist.", out1.error().errorMessage());

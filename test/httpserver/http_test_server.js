@@ -5,6 +5,28 @@ const app = express();
 
 app.listen(8021);
 
+// Capture raw bytes before body parsers so binary signing is tested over real HTTP.
+app.all(['/signature-payload-fixture', '/signature-path-fixture/*'], function (req, res) {
+  const chunks = [];
+  req.on('data', chunk => chunks.push(chunk));
+  req.on('end', function () {
+    const crypto = require('crypto');
+    const bytes = Buffer.concat(chunks);
+    const fields = (req.headers.authorization || '').split(',');
+    const signed = fields.map(field => field.trim()).find(field => field.startsWith('SignedHeaders='));
+    const names = signed ? signed.slice('SignedHeaders='.length).split(';') : [];
+    res.json({
+      target: req.originalUrl,
+      method: req.method,
+      size: bytes.length,
+      contentType: req.headers['content-type'],
+      contentTypeSigned: names.includes('content-type'),
+      sha256Matches: crypto.createHash('sha256').update(bytes).digest('hex') === req.headers['x-acs-content-sha256'],
+      md5Matches: crypto.createHash('md5').update(bytes).digest('base64') === req.headers['content-md5']
+    });
+  });
+});
+
 app.use(bodyParser.urlencoded({ extended: false }));
 app.use(bodyParser.text({ type: 'text/html' }))
 app.use(bodyParser.raw({ type: 'application/vnd.custom-type' }))

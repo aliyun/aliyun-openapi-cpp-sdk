@@ -9,11 +9,12 @@ endif()
 # note ft_build is the dir you build sdk
 include_directories("../../../core/include/")
 include_directories("../../../vpc/include/")
-link_directories(${CMAKE_SOURCE_DIR}/ft_build/lib)
 
-add_executable(vpc_ft vpc_describeNatGateways_ft.cc)
-target_link_libraries(vpc_ft alibabacloud-sdk-core alibabacloud-sdk-vpc)
-
+add_executable(vpc_ft
+  vpc_describeNatGateways_ft.cc
+  ../../../vpc/src/model/DescribeNatGatewaysRequest.cc
+  ../../../vpc/src/model/DescribeNatGatewaysResult.cc
+)
 target_link_libraries(vpc_ft core gtest gmock_main)
 
 set_target_properties(vpc_ft

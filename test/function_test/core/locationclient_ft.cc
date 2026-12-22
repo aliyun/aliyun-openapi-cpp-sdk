@@ -1,7 +1,7 @@
 #include <iostream>
 #include <stdio.h>
 #include <algorithm>
-#include "../utils.h"
+#include "../fixture.h"
 #include "gtest/gtest.h"
 #include "alibabacloud/core/AlibabaCloud.h"
 #include "alibabacloud/core/SimpleCredentialsProvider.h"
@@ -13,10 +13,16 @@ using namespace AlibabaCloud::Location;
 
 namespace
 {
-utUtils utils;
 
-const string key = utils.get_env("ENV_AccessKeyId");
-const string secret = utils.get_env("ENV_AccessKeySecret");
+void prepare(FixtureClient<LocationClient> &client) {
+  client.action = "DescribeEndpoints";
+  client.query = "ServiceCode=ecs";
+  client.payload = R"({
+    "RequestId":"205302F3-6E1A-4D6F-82C5-2F165FB94038","Success":true,
+    "Endpoints":{"Endpoint":[{"Id":"cn-hangzhou","Type":"openAPI",
+      "Endpoint":"ecs-cn-hangzhou.aliyuncs.com",
+      "Protocols":{"Protocols":["HTTP","HTTPS"]}}]}})";
+}
 
 TEST(LocationClient, basic)
 {
@@ -26,11 +32,12 @@ TEST(LocationClient, basic)
   req.setServiceCode("ecs");
   req.setType("openAPI");
 
-  LocationClient client(key, secret, configuration);
+  FixtureClient<LocationClient> client(key, secret, configuration);
+  prepare(client);
 
   LocationClient::DescribeEndpointsOutcome out = client.describeEndpoints(req);
   EXPECT_TRUE(out.error().errorCode() == "");
-  EXPECT_TRUE(out.result().endpoints().size() == 1);
+  ASSERT_TRUE(out.result().endpoints().size() == 1);
   Model::DescribeEndpointsResult::Endpoint ep = out.result().endpoints()[0];
 
   EXPECT_TRUE(ep.endpoint == "ecs-cn-hangzhou.aliyuncs.com");
@@ -63,11 +70,12 @@ TEST(LocationClient, credentials)
   req.setType("openAPI");
   req.setMethod(HttpRequest::Post);
 
-  LocationClient client(credentials, configuration);
+  FixtureClient<LocationClient> client(credentials, configuration);
+  prepare(client);
 
   LocationClient::DescribeEndpointsOutcome out = client.describeEndpoints(req);
   EXPECT_TRUE(out.error().errorCode() == "");
-  EXPECT_TRUE(out.result().endpoints().size() == 1);
+  ASSERT_TRUE(out.result().endpoints().size() == 1);
   Model::DescribeEndpointsResult::Endpoint ep = out.result().endpoints()[0];
 
   EXPECT_TRUE(ep.endpoint == "ecs-cn-hangzhou.aliyuncs.com");
@@ -101,11 +109,12 @@ TEST(LocationClient, credentials_another)
   req.setServiceCode("ecs");
   req.setType("openAPI");
 
-  LocationClient client(std::make_shared<SimpleCredentialsProvider>(credentials), configuration);
+  FixtureClient<LocationClient> client(std::make_shared<SimpleCredentialsProvider>(credentials), configuration);
+  prepare(client);
 
   LocationClient::DescribeEndpointsOutcome out = client.describeEndpoints(req);
   EXPECT_EQ(out.error().errorCode(), "");
-  EXPECT_EQ(out.result().endpoints().size(), 1);
+  ASSERT_EQ(out.result().endpoints().size(), 1);
   Model::DescribeEndpointsResult::Endpoint ep = out.result().endpoints()[0];
   EXPECT_TRUE(ep.endpoint == "ecs-cn-hangzhou.aliyuncs.com");
   EXPECT_TRUE(ep.id == "cn-hangzhou");
@@ -137,12 +146,13 @@ TEST(LocationClient, callable)
   req.setServiceCode("ecs");
   req.setType("openAPI");
 
-  LocationClient client(key, secret, configuration);
+  FixtureClient<LocationClient> client(key, secret, configuration);
+  prepare(client);
   LocationClient::DescribeEndpointsOutcomeCallable cb = client.describeEndpointsCallable(req);
   LocationClient::DescribeEndpointsOutcome out = cb.get();
 
   EXPECT_EQ("", out.error().errorCode());
-  EXPECT_EQ(1, out.result().endpoints().size());
+  ASSERT_EQ(1, out.result().endpoints().size());
   Model::DescribeEndpointsResult::Endpoint ep = out.result().endpoints()[0];
   EXPECT_TRUE(ep.endpoint == "ecs-cn-hangzhou.aliyuncs.com");
   EXPECT_TRUE(ep.id == "cn-hangzhou");
@@ -171,7 +181,7 @@ void cb(const LocationClient *client,
 {
 
   EXPECT_EQ(out.error().errorCode(), "");
-  EXPECT_EQ(out.result().endpoints().size(), 1);
+  ASSERT_EQ(out.result().endpoints().size(), 1);
   Model::DescribeEndpointsResult::Endpoint ep = out.result().endpoints()[0];
   EXPECT_TRUE(ep.endpoint == "ecs-cn-hangzhou.aliyuncs.com");
   EXPECT_TRUE(ep.id == "cn-hangzhou");
@@ -202,7 +212,8 @@ TEST(LocationClient, async)
   req.setServiceCode("ecs");
   req.setType("openAPI");
 
-  LocationClient client(key, secret, configuration);
+  FixtureClient<LocationClient> client(key, secret, configuration);
+  prepare(client);
   LocationClient::DescribeEndpointsOutcome out;
 
   const AsyncCallerContext context;

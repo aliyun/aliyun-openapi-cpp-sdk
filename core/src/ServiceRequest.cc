@@ -17,8 +17,10 @@
 #include <alibabacloud/core/AlibabaCloud.h>
 #include <alibabacloud/core/ServiceRequest.h>
 #include <alibabacloud/core/Utils.h>
+#include "SignatureOptionsStore.h"
 
 namespace AlibabaCloud {
+using RequestOptions = Detail::SignatureOptionsStore<ServiceRequest, SignatureVersion::Default>;
 
 ServiceRequest::ServiceRequest(const std::string &product,
                                const std::string &version)
@@ -30,37 +32,57 @@ ServiceRequest::ServiceRequest(const std::string &product,
 }
 
 ServiceRequest::ServiceRequest(const ServiceRequest &other)
-    : content_(nullptr), contentSize_(other.contentSize_),
-      params_(other.params_), product_(other.product_),
-      resourcePath_(other.resourcePath_), version_(other.version_),
-      scheme_(other.scheme_), connectTimeout_(other.connectTimeout_),
-      readTimeout_(other.readTimeout_) {
-  setContent(other.content_, other.contentSize_);
+    : ServiceRequest(other.product_, other.version_) {
+  *this = other;
 }
 
-ServiceRequest::ServiceRequest(ServiceRequest &&other) {
+ServiceRequest::ServiceRequest(ServiceRequest &&other)
+    : ServiceRequest(other.product_, other.version_) {
   *this = std::move(other);
 }
 
 ServiceRequest &ServiceRequest::operator=(const ServiceRequest &other) {
   if (this != &other) {
-    content_ = nullptr;
-    contentSize_ = 0;
+    setContent(other.content_, other.contentSize_);
     params_ = other.params_;
+    body_params_ = other.body_params_;
+    headers_ = other.headers_;
+    product_ = other.product_;
+    resourcePath_ = other.resourcePath_;
+    version_ = other.version_;
+    scheme_ = other.scheme_;
+    method_ = other.method_;
     connectTimeout_ = other.connectTimeout_;
     readTimeout_ = other.readTimeout_;
-    setContent(other.content_, other.contentSize_);
+    RequestOptions::instance().copy(this, &other);
   }
   return *this;
 }
 
 ServiceRequest &ServiceRequest::operator=(ServiceRequest &&other) {
-  if (this != &other)
-    *this = std::move(other);
+  if (this != &other) {
+    delete[] content_;
+    content_ = other.content_;
+    contentSize_ = other.contentSize_;
+    other.content_ = nullptr;
+    other.contentSize_ = 0;
+    params_ = std::move(other.params_);
+    body_params_ = std::move(other.body_params_);
+    headers_ = std::move(other.headers_);
+    product_ = std::move(other.product_);
+    resourcePath_ = std::move(other.resourcePath_);
+    version_ = std::move(other.version_);
+    scheme_ = std::move(other.scheme_);
+    method_ = other.method_;
+    connectTimeout_ = other.connectTimeout_;
+    readTimeout_ = other.readTimeout_;
+    RequestOptions::instance().copy(this, &other, true);
+  }
   return *this;
 }
 
 ServiceRequest::~ServiceRequest() {
+  RequestOptions::instance().erase(this);
   if (content_)
     delete[] content_;
 }
@@ -198,6 +220,19 @@ void ServiceRequest::removeHeader(
 
 ServiceRequest::ParameterCollection ServiceRequest::headers() const {
   return headers_;
+}
+
+SignatureVersion ServiceRequest::signatureVersion() const {
+  return RequestOptions::instance().get(this).version;
+}
+void ServiceRequest::setSignatureVersion(SignatureVersion version) {
+  RequestOptions::instance().setVersion(this, version);
+}
+std::string ServiceRequest::endpointSuffix() const {
+  return RequestOptions::instance().get(this).suffix;
+}
+void ServiceRequest::setEndpointSuffix(const std::string &suffix) {
+  RequestOptions::instance().setSuffix(this, suffix);
 }
 
 } // namespace AlibabaCloud

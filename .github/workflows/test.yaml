@@ -6,16 +6,21 @@ on:
   pull_request:
     branches: [ master ]
 
+permissions:
+  contents: read
 jobs:
   test:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-22.04
     name: CPP
     env:
       CPLUS_INCLUDE_PATH: "/usr/local/include/:/usr/include/jsoncpp/:/usr/local/opt/openssl/include/:/usr/lib/"
     steps:
-      - uses: actions/checkout@v3
-      - run: sudo apt-get install lcov libcurl4-openssl-dev libssl-dev uuid-dev libjson-c-dev libjsoncpp-dev nodejs npm
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update
+      - run: sudo apt-get install -y lcov libcurl4-openssl-dev libssl-dev uuid-dev libjson-c-dev libjsoncpp-dev nodejs npm
       - run: bash ./unit_test.sh
-      - run: bash  ./generate_code_cov.sh
+      - name: Verify compatibility with prebuilt V1 clients
+        run: python3 test/abi/verify.py --fetch-baseline
+      - run: bash ./generate_code_cov.sh
       - run: bash ./function_test.sh
       - run: bash <(curl -s https://codecov.io/bash)

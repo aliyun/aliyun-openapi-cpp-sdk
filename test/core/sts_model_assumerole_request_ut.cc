@@ -20,3 +20,13 @@ TEST(AssumeRoleRequest, basic) {
   EXPECT_TRUE(req.roleArn() == role_arn);
   EXPECT_TRUE(req.roleSessionName() == role_session_name);
 }
+
+TEST(AssumeRoleRequest, optionalExternalId) {
+  Sts::Model::AssumeRoleRequest req;
+  EXPECT_TRUE(req.externalId().empty());
+  req.setExternalId("tenant+1/example");
+  EXPECT_EQ("tenant+1/example", req.externalId());
+  EXPECT_EQ("tenant+1/example", req.parameters().at("ExternalId"));
+  req.setExternalId("");
+  EXPECT_EQ(0u, req.parameters().count("ExternalId"));
+}

@@ -5,7 +5,7 @@
 #include "alibabacloud/core/Url.h"
 #include "alibabacloud/core/HttpRequest.h"
 #include "alibabacloud/core/HttpClient.h"
-#include "../src/EcsMetadataFetcher.h"
+#include "alibabacloud/core/EcsMetadataFetcher.h"
 
 using namespace std;
 using namespace AlibabaCloud;

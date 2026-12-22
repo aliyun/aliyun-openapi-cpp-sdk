@@ -1,28 +1,21 @@
-#include <iostream>
-#include "../utils.h"
-#include "gtest/gtest.h"
-#include "alibabacloud/core/AlibabaCloud.h"
-#include "alibabacloud/slb/SlbClient.h"
+#include "../fixture.h"
+#include <alibabacloud/slb/model/DescribeLoadBalancersRequest.h>
+#include <alibabacloud/slb/model/DescribeLoadBalancersResult.h>
 
-using namespace std;
 using namespace AlibabaCloud;
 using namespace AlibabaCloud::Slb;
 
 namespace {
-  TEST(slb, describeLoadBalancers) {
-    utUtils utils;
-    string key = utils.get_env("ENV_AccessKeyId");
-    string secret = utils.get_env("ENV_AccessKeySecret");
-    InitializeSdk();
-    // ClientConfiguration configuration("cn-hangzhou");
-    // SlbClient client(key, secret, configuration);
-    // Model::DescribeLoadBalancersRequest request;
-    // request.setPageSize(10);
-    // auto outcome = client.describeLoadBalancers(request);
-    // EXPECT_TRUE(outcome.isSuccess());
-    // EXPECT_TRUE(outcome.error().errorCode().empty());
-    // EXPECT_TRUE(outcome.result().getTotalCount() >= 0);
-    // EXPECT_NO_THROW();
-    ShutdownSdk();
-  }
+TEST(slb, describeLoadBalancers) {
+  RpcFixture client("slb");
+  client.action = "DescribeLoadBalancers";
+  client.payload = R"({"TotalCount":3})";
+  Model::DescribeLoadBalancersRequest request;
+  request.setPageSize(10);
+  client.query = "PageSize=10";
+  auto outcome = client.send(request);
+  ASSERT_TRUE(outcome.isSuccess());
+  Model::DescribeLoadBalancersResult result(outcome.result());
+  EXPECT_EQ(3, result.getTotalCount());
 }
+} // namespace

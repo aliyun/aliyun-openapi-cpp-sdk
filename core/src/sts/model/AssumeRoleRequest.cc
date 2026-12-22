@@ -32,6 +32,10 @@ int AssumeRoleRequest::durationSeconds() const {
   return std::stoi(parameter("DurationSeconds"));
 }
 
+std::string AssumeRoleRequest::externalId() const {
+  return parameter("ExternalId");
+}
+
 std::string AssumeRoleRequest::policy() const { return parameter("Policy"); }
 
 std::string AssumeRoleRequest::roleArn() const { return parameter("RoleArn"); }
@@ -42,6 +46,13 @@ std::string AssumeRoleRequest::roleSessionName() const {
 
 void AssumeRoleRequest::setDurationSeconds(int durationSeconds) {
   setParameter("DurationSeconds", std::to_string(durationSeconds));
+}
+
+void AssumeRoleRequest::setExternalId(const std::string &externalId) {
+  if (externalId.empty())
+    removeParameter("ExternalId");
+  else
+    setParameter("ExternalId", externalId);
 }
 
 void AssumeRoleRequest::setPolicy(const std::string &policy) {

@@ -16,8 +16,10 @@
 
 #include <alibabacloud/core/AlibabaCloud.h>
 #include <alibabacloud/core/ClientConfiguration.h>
+#include "SignatureOptionsStore.h"
 
 namespace AlibabaCloud {
+using ConfigurationOptions = Detail::SignatureOptionsStore<ClientConfiguration, SignatureVersion::V1>;
 
 ClientConfiguration::ClientConfiguration(const std::string &regionId,
                                          const NetworkProxy &proxy)
@@ -25,7 +27,29 @@ ClientConfiguration::ClientConfiguration(const std::string &regionId,
       connectTimeout_(kDefaultConnectTimeout),
       readTimeout_(kDefaultReadTimeout) {}
 
-ClientConfiguration::~ClientConfiguration() {}
+ClientConfiguration::ClientConfiguration(const ClientConfiguration &other)
+    : endpoint_(other.endpoint_), proxy_(other.proxy_), regionId_(other.regionId_),
+      connectTimeout_(other.connectTimeout_), readTimeout_(other.readTimeout_),
+      rejectUnauthorized_(other.rejectUnauthorized_) {
+  ConfigurationOptions::instance().copy(this, &other);
+}
+
+ClientConfiguration &ClientConfiguration::operator=(const ClientConfiguration &other) {
+  if (this != &other) {
+    endpoint_ = other.endpoint_;
+    proxy_ = other.proxy_;
+    regionId_ = other.regionId_;
+    connectTimeout_ = other.connectTimeout_;
+    readTimeout_ = other.readTimeout_;
+    rejectUnauthorized_ = other.rejectUnauthorized_;
+    ConfigurationOptions::instance().copy(this, &other);
+  }
+  return *this;
+}
+
+ClientConfiguration::~ClientConfiguration() {
+  ConfigurationOptions::instance().erase(this);
+}
 
 std::string ClientConfiguration::endpoint() const { return endpoint_; }
 
@@ -63,6 +87,19 @@ bool ClientConfiguration::rejectUnauthorized() const {
 
 void ClientConfiguration::setRejectUnauthorized(const bool rejectUnauthorized) {
   rejectUnauthorized_ = rejectUnauthorized;
+}
+
+SignatureVersion ClientConfiguration::signatureVersion() const {
+  return ConfigurationOptions::instance().get(this).version;
+}
+void ClientConfiguration::setSignatureVersion(SignatureVersion version) {
+  ConfigurationOptions::instance().setVersion(this, version);
+}
+std::string ClientConfiguration::endpointSuffix() const {
+  return ConfigurationOptions::instance().get(this).suffix;
+}
+void ClientConfiguration::setEndpointSuffix(const std::string &suffix) {
+  ConfigurationOptions::instance().setSuffix(this, suffix);
 }
 
 } // namespace AlibabaCloud

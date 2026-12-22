@@ -36,7 +36,6 @@ public:
   bool isShutdown() const;
   bool start();
   void shutdown();
-  void wakeUp();
 
 private:
   static Executor *self_;
@@ -45,7 +44,6 @@ private:
   std::mutex tasksQueueMutex_;
   std::thread thread_;
   std::condition_variable cv_;
-  std::mutex cvMutex_;
 };
 } // namespace AlibabaCloud
 

@@ -18,6 +18,7 @@
 #define CORE_INCLUDE_ALIBABACLOUD_CORE_CLIENTCONFIGURATION_H_
 
 #include "CoreExport.h"
+#include "SignatureVersion.h"
 #include "CredentialsProvider.h"
 #include "NetworkProxy.h"
 #include "Signer.h"
@@ -29,7 +30,14 @@ class ALIBABACLOUD_CORE_EXPORT ClientConfiguration {
 public:
   explicit ClientConfiguration(const std::string &regionId = "cn-hangzhou",
                                const NetworkProxy &proxy = NetworkProxy());
+  ClientConfiguration(const ClientConfiguration &other);
+  ClientConfiguration &operator=(const ClientConfiguration &other);
   ~ClientConfiguration();
+  SignatureVersion signatureVersion() const;
+  void setSignatureVersion(SignatureVersion version);
+  std::string endpointSuffix() const;
+  void setEndpointSuffix(const std::string &suffix);
+
 
   std::string endpoint() const;
   NetworkProxy proxy() const;

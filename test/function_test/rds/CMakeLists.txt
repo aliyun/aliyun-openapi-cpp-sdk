@@ -9,11 +9,12 @@ endif()
 # note ft_build is the dir you build sdk
 include_directories("../../../core/include/")
 include_directories("../../../rds/include/")
-link_directories(${CMAKE_SOURCE_DIR}/ft_build/lib)
 
-add_executable(rds_ft rds_describeDBInstances_ft.cc)
-target_link_libraries(rds_ft alibabacloud-sdk-core alibabacloud-sdk-rds)
-
+add_executable(rds_ft
+  rds_describeDBInstances_ft.cc
+  ../../../rds/src/model/DescribeDBInstancesRequest.cc
+  ../../../rds/src/model/DescribeDBInstancesResult.cc
+)
 target_link_libraries(rds_ft core gtest gmock_main)
 
 set_target_properties(rds_ft

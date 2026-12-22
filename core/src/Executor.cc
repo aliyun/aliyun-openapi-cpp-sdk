@@ -22,8 +22,7 @@ namespace AlibabaCloud {
 Executor *Executor::self_ = nullptr;
 
 Executor::Executor()
-    : cvMutex_(), shutdown_(true), tasksQueue_(), tasksQueueMutex_(),
-      thread_() {
+    : shutdown_(true), tasksQueue_(), tasksQueueMutex_(), thread_() {
   self_ = this;
 }
 
@@ -39,26 +38,21 @@ bool Executor::start() {
     return true;
 
   auto threadMain = [this]() {
-    while (!shutdown_) {
-      while (!tasksQueue_.empty()) {
-        Runnable *task = nullptr;
-        {
-          std::lock_guard<std::mutex> lock(tasksQueueMutex_);
-          if (!tasksQueue_.empty()) {
-            task = tasksQueue_.front();
-            tasksQueue_.pop();
-          }
-        }
-
-        if (task) {
-          task->run();
-          delete task;
-        }
+    for (;;) {
+      Runnable *task;
+      {
+        // Check both predicates under the same mutex used by execute and
+        // shutdown so a notification cannot be lost just before waiting.
+        std::unique_lock<std::mutex> lock(tasksQueueMutex_);
+        cv_.wait(lock, [this]() { return shutdown_ || !tasksQueue_.empty(); });
+        if (shutdown_)
+          return;
+        task = tasksQueue_.front();
+        tasksQueue_.pop();
       }
-
-      if (!shutdown_) {
-        std::unique_lock<std::mutex> lk(cvMutex_);
-        cv_.wait(lk);
+      if (task) {
+        task->run();
+        delete task;
       }
     }
   };
@@ -71,37 +65,30 @@ bool Executor::start() {
 bool Executor::isShutdown() const { return shutdown_; }
 
 void Executor::execute(Runnable *task) {
-  if (isShutdown())
-    return;
-
-  std::lock_guard<std::mutex> locker(tasksQueueMutex_);
-  tasksQueue_.push(task);
-  wakeUp();
-}
-
-void Executor::wakeUp() {
-  std::unique_lock<std::mutex> lk(cvMutex_);
+  {
+    std::lock_guard<std::mutex> lock(tasksQueueMutex_);
+    if (isShutdown())
+      return;
+    tasksQueue_.push(task);
+  }
   cv_.notify_one();
 }
 
 void Executor::shutdown() {
-  if (isShutdown())
-    return;
-
+  std::queue<Runnable *> pending;
   {
-    std::lock_guard<std::mutex> locker(tasksQueueMutex_);
-    while (tasksQueue_.size() > 0) {
-      auto task = tasksQueue_.front();
-      delete task;
-      tasksQueue_.pop();
-    }
+    std::lock_guard<std::mutex> lock(tasksQueueMutex_);
+    if (isShutdown())
+      return;
+    shutdown_ = true;
+    pending.swap(tasksQueue_);
   }
-
-  shutdown_ = true;
-  wakeUp();
-
+  cv_.notify_one();
+  while (!pending.empty()) {
+    delete pending.front();
+    pending.pop();
+  }
   if (thread_.joinable())
     thread_.join();
 }
-
 } // namespace AlibabaCloud

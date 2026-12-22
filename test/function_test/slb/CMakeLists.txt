@@ -9,11 +9,12 @@ endif()
 # note ft_build is the dir you build sdk
 include_directories("../../../core/include/")
 include_directories("../../../slb/include/")
-link_directories(${CMAKE_SOURCE_DIR}/ft_build/lib)
 
-add_executable(slb_ft slb_describeLoadBalancers_ft.cc)
-target_link_libraries(slb_ft alibabacloud-sdk-core alibabacloud-sdk-slb)
-
+add_executable(slb_ft
+  slb_describeLoadBalancers_ft.cc
+  ../../../slb/src/model/DescribeLoadBalancersRequest.cc
+  ../../../slb/src/model/DescribeLoadBalancersResult.cc
+)
 target_link_libraries(slb_ft core gtest gmock_main)
 
 set_target_properties(slb_ft

@@ -56,6 +56,8 @@ set(core_public_header
 	include/alibabacloud/core/RpcServiceRequest.h
 	include/alibabacloud/core/ServiceRequest.h
 	include/alibabacloud/core/ServiceResult.h
+	include/alibabacloud/core/SignatureVersion.h
+	include/alibabacloud/core/ModernSignatureComposer.h
 	include/alibabacloud/core/Signer.h
 	include/alibabacloud/core/SimpleCredentialsProvider.h
 	include/alibabacloud/core/StsAssumeRoleCredentialsProvider.h
@@ -117,6 +119,7 @@ set(core_src
 	src/RpcServiceRequest.cc
 	src/ServiceRequest.cc
 	src/ServiceResult.cc
+	src/ModernSignatureComposer.cc
 	src/Signer.cc
 	src/SimpleCredentialsProvider.cc
 	src/StsAssumeRoleCredentialsProvider.cc
@@ -173,6 +176,7 @@ if(CMAKE_HOST_WIN32)
 			${jsoncpp_install_dir}/include
 			${tinyxml2_install_dir}/include)
 	target_link_libraries(core
+		bcrypt
 		Crypt32
 		Rpcrt4
 		Ws2_32

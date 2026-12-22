@@ -15,6 +15,7 @@
  */
 
 #include <algorithm>
+#include <alibabacloud/core/ModernSignatureComposer.h>
 #include <alibabacloud/core/AlibabaCloud.h>
 #include <alibabacloud/core/HmacSha1Signer.h>
 #include <alibabacloud/core/RoaServiceClient.h>
@@ -62,6 +63,10 @@ RoaServiceClient::buildHttpRequest(const std::string &endpoint,
                                    const RoaServiceRequest &msg,
                                    HttpRequest::Method method) const {
   const Credentials credentials = credentialsProvider_->getCredentials();
+  if (ModernSignatureComposer::version(msg, configuration()) == SignatureVersion::V3 ||
+      ModernSignatureComposer::version(msg, configuration()) == SignatureVersion::V4)
+    return ModernSignatureComposer::build(endpoint, msg, method, credentials, configuration(), false, msg.parameters(), msg.headers());
+
 
   Url url;
   if (msg.scheme().empty()) {

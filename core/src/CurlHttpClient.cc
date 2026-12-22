@@ -117,7 +117,11 @@ CurlHttpClient::makeRequest(const HttpRequest &request) {
   switch (request.method()) {
   case HttpRequest::Method::Get:
     break;
+  case HttpRequest::Method::Head:
+    curl_easy_setopt(curlHandle_, CURLOPT_NOBODY, 1L);
+    break;
   case HttpRequest::Method::Post: {
+    curl_easy_setopt(curlHandle_, CURLOPT_POSTFIELDSIZE_LARGE, static_cast<curl_off_t>(request.bodySize()));
     if (request.bodySize() > 0) {
       curl_easy_setopt(curlHandle_, CURLOPT_POSTFIELDS, request.body());
     } else {
@@ -139,10 +143,12 @@ CurlHttpClient::makeRequest(const HttpRequest &request) {
 
     curl_easy_setopt(curlHandle_, CURLOPT_READFUNCTION, readCallback);
     curl_easy_setopt(curlHandle_, CURLOPT_UPLOAD, 1L);
+    curl_easy_setopt(curlHandle_, CURLOPT_INFILESIZE_LARGE, static_cast<curl_off_t>(request.bodySize()));
     curl_easy_setopt(curlHandle_, CURLOPT_READDATA, ctx);
   } break;
 
   case HttpRequest::Method::Delete: {
+    curl_easy_setopt(curlHandle_, CURLOPT_POSTFIELDSIZE_LARGE, static_cast<curl_off_t>(request.bodySize()));
     curl_easy_setopt(curlHandle_, CURLOPT_CUSTOMREQUEST, "DELETE");
     if (request.bodySize() > 0) {
       curl_easy_setopt(curlHandle_, CURLOPT_POSTFIELDS, request.body());
@@ -152,6 +158,11 @@ CurlHttpClient::makeRequest(const HttpRequest &request) {
   } break;
 
   default:
+    curl_easy_setopt(curlHandle_, CURLOPT_CUSTOMREQUEST, HttpMethodToString(request.method()).c_str());
+    if (request.bodySize() > 0) {
+      curl_easy_setopt(curlHandle_, CURLOPT_POSTFIELDS, request.body());
+      curl_easy_setopt(curlHandle_, CURLOPT_POSTFIELDSIZE_LARGE, static_cast<curl_off_t>(request.bodySize()));
+    }
     break;
   }
 
