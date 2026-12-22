@@ -12,11 +12,14 @@ app.all('/signature-payload-fixture', function (req, res) {
   req.on('end', function () {
     const crypto = require('crypto');
     const bytes = Buffer.concat(chunks);
+    const fields = (req.headers.authorization || '').split(',');
+    const signed = fields.map(field => field.trim()).find(field => field.startsWith('SignedHeaders='));
+    const names = signed ? signed.slice('SignedHeaders='.length).split(';') : [];
     res.json({
       method: req.method,
       size: bytes.length,
       contentType: req.headers['content-type'],
-      contentTypeSigned: /SignedHeaders=[^,]*\bcontent-type\b/.test(req.headers.authorization || ''),
+      contentTypeSigned: names.includes('content-type'),
       sha256Matches: crypto.createHash('sha256').update(bytes).digest('hex') === req.headers['x-acs-content-sha256'],
       md5Matches: crypto.createHash('md5').update(bytes).digest('base64') === req.headers['content-md5']
     });
