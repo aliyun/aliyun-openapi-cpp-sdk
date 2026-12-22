@@ -7,6 +7,7 @@
 #include <alibabacloud/core/RoaServiceClient.h>
 #include <alibabacloud/core/SimpleCredentialsProvider.h>
 #include <alibabacloud/core/Utils.h>
+#include "../../core/src/CurlHttpClient.h"
 #include <fstream>
 #include <iterator>
 #include <new>
@@ -243,6 +244,56 @@ TEST(ModernSignatures, EmptyPostAndDeleteSignTheTransportContentType) {
       EXPECT_EQ(0, response["size"].asInt()); EXPECT_TRUE(response["sha256Matches"].asBool());
       EXPECT_EQ("application/x-www-form-urlencoded", response["contentType"].asString());
       EXPECT_TRUE(response["contentTypeSigned"].asBool());
+    }
+  }
+}
+
+TEST(ModernSignatures, RoaRequestSignsTheSamePathThatLibcurlSends) {
+  const Credentials credentials("fixture-key", "fixture-secret");
+  const std::string endpoint = "127.0.0.1:8021", payload = "{\"name\":\"fixture\"}";
+  struct PathFixture {
+    const char *input;
+    const char *expected;
+  };
+  const PathFixture paths[] = {
+      {"/signature-path-fixture/./item", "/signature-path-fixture/item"},
+      {"/signature-path-fixture/old/../part%2Fchild", "/signature-path-fixture/part%2Fchild"},
+      {"/signature-path-fixture//item/.", "/signature-path-fixture//item/"},
+      {"/signature-path-fixture/item/..", "/signature-path-fixture/"},
+  };
+  CurlHttpClient transport;
+  for (auto version : {SignatureVersion::V3, SignatureVersion::V4}) {
+    ClientConfiguration config("test-region-1");
+    config.setSignatureVersion(version);
+    InspectCommon client(credentials, config);
+    for (const auto &path : paths) {
+      SCOPED_TRACE(path.input);
+      CommonRequest request(CommonRequest::RoaPattern);
+      request.setProduct("FixtureProduct");
+      request.setVersion("2023-01-01");
+      request.setScheme("http");
+      request.setResourcePath(path.input);
+      request.setQueryParameter("Filter", "one/two");
+      request.setHeaderParameter("Content-Type", "application/json");
+      request.setContent(payload.data(), payload.size());
+      const auto built = client.buildHttpRequest(endpoint, request, HttpRequest::Post);
+      const auto outcome = transport.makeRequest(built);
+      ASSERT_TRUE(outcome.isSuccess());
+      const auto response = outcome.result();
+      Json::Value capture;
+      Json::Reader reader;
+      ASSERT_TRUE(reader.parse(std::string(response.body(), response.bodySize()), capture));
+      ASSERT_TRUE(capture["sha256Matches"].asBool());
+      const auto target = capture["target"].asString();
+      ASSERT_EQ(std::string(path.expected) + "?Filter=one%2Ftwo", target);
+      const auto queryStart = target.find('?');
+      const auto headers = built.headers();
+      const auto canonical = ModernSignatureComposer::canonicalRequest(HttpRequest::Post,
+          target.substr(0, queryStart), target.substr(queryStart + 1), headers, payload);
+      const auto date = built.header("x-acs-date");
+      const auto shortDate = date.substr(0, 4) + date.substr(5, 2) + date.substr(8, 2);
+      EXPECT_EQ(ModernSignatureComposer::authorization(version, credentials, shortDate,
+          "test-region-1", "FixtureProduct", headers, canonical), built.header("authorization"));
     }
   }
 }

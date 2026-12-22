@@ -97,6 +97,31 @@ std::string encodePath(const std::string &path) {
   }
   return result;
 }
+std::string normalizePath(const std::string &path) {
+  // Match libcurl's removal of literal dot segments before signing the URL.
+  // Keep empty segments and escapes such as %2F as part of the request path.
+  std::vector<std::string> segments;
+  size_t start = !path.empty() && path.front() == '/' ? 1 : 0;
+  for (;;) {
+    const auto end = path.find('/', start);
+    const auto segment = path.substr(start, end - start);
+    if (segment == "." || segment == "..") {
+      if (segment == ".." && !segments.empty())
+        segments.pop_back();
+      if (end == std::string::npos)
+        segments.emplace_back();
+    } else {
+      segments.push_back(segment);
+    }
+    if (end == std::string::npos)
+      break;
+    start = end + 1;
+  }
+  std::string normalized;
+  for (const auto &segment : segments)
+    normalized += "/" + segment;
+  return normalized;
+}
 std::string queryString(const ServiceRequest::ParameterCollection &query, SignatureVersion version) {
   std::vector<std::pair<std::string, std::string>> encoded;
   for (const auto &p : query) encoded.emplace_back(UrlEncode(p.first), UrlEncode(p.second));
@@ -158,7 +183,7 @@ HttpRequest ModernSignatureComposer::build(const std::string &endpoint, const Se
   Url url;
   url.setScheme(msg.scheme().empty() ? "https" : msg.scheme());
   url.setHost(endpoint);
-  url.setPath(encodePath(msg.resourcePath().empty() ? "/" : msg.resourcePath()));
+  url.setPath(normalizePath(encodePath(msg.resourcePath())));
   auto bodyParams = msg.bodyParameters();
   if (rpc && !config.regionId().empty() && !query.count("RegionId") && !bodyParams.count("RegionId")) query["RegionId"] = config.regionId();
   auto encodedQuery = queryString(query, selected);
