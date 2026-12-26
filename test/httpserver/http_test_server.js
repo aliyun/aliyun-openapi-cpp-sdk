@@ -21,6 +21,9 @@ app.all(['/signature-payload-fixture', '/signature-path-fixture/*'], function (r
       size: bytes.length,
       contentType: req.headers['content-type'],
       contentTypeSigned: names.includes('content-type'),
+      missingSignedHeaders: names.filter(name => !Object.prototype.hasOwnProperty.call(req.headers, name)),
+      fixtureSigned: names.includes('x-acs-fixture'),
+      fixtureValue: req.headers['x-acs-fixture'],
       sha256Matches: crypto.createHash('sha256').update(bytes).digest('hex') === req.headers['x-acs-content-sha256'],
       md5Matches: crypto.createHash('md5').update(bytes).digest('base64') === req.headers['content-md5']
     });
