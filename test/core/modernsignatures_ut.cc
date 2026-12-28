@@ -230,6 +230,35 @@ TEST(ModernSignatures, BinaryPayloadIsNotTruncatedByTheHttpTransport) {
   }
 }
 
+TEST(ModernSignatures, SignedHeadersMatchEmptyAndNonemptyHeadersOnTheWire) {
+  for (auto version : {SignatureVersion::V3, SignatureVersion::V4}) {
+    ClientConfiguration config("test-region-1");
+    config.setSignatureVersion(version);
+    CommonClient client(Credentials("fixture-key", "fixture-secret"), config);
+    CommonRequest request(CommonRequest::RoaPattern);
+    request.setProduct("FixtureProduct");
+    request.setVersion("2023-01-01");
+    request.setScheme("http");
+    request.setDomain("127.0.0.1:8021");
+    request.setResourcePath("/signature-payload-fixture");
+    for (const auto value : {"", "  ", "present"}) {
+      request.setHeaderParameter("X-Acs-Fixture", value);
+      auto outcome = client.commonResponse(request);
+      ASSERT_TRUE(outcome.isSuccess());
+      Json::Value capture;
+      Json::Reader reader;
+      ASSERT_TRUE(reader.parse(outcome.result().payload(), capture));
+      ASSERT_TRUE(capture["missingSignedHeaders"].isArray());
+      EXPECT_EQ(0u, capture["missingSignedHeaders"].size());
+      const bool present = std::string(value) == "present";
+      EXPECT_EQ(present, capture["fixtureSigned"].asBool());
+      EXPECT_EQ(present, capture.isMember("fixtureValue"));
+      if (present)
+        EXPECT_EQ(value, capture["fixtureValue"].asString());
+    }
+  }
+}
+
 TEST(ModernSignatures, EmptyPostAndDeleteSignTheTransportContentType) {
   for (auto version : {SignatureVersion::V3, SignatureVersion::V4}) {
     ClientConfiguration config("test-region-1"); config.setSignatureVersion(version);

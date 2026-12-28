@@ -242,6 +242,12 @@ HttpRequest ModernSignatureComposer::build(const std::string &endpoint, const Se
     request.setHeader("x-acs-security-token", credentials.sessionToken());
     request.setHeader("x-acs-accesskey-id", credentials.accessKeyId());
   }
+  // CurlHttpClient emits "Name: " for an empty value, which libcurl
+  // interprets as removing that header. Keep SignedHeaders in sync.
+  for (const auto &header : request.headers()) {
+    if (header.second.empty() && signedHeader(lower(header.first)))
+      request.removeHeader(header.first);
+  }
   auto canonical = canonicalRequest(method, url.path(), encodedQuery, request.headers(), body);
   std::string shortDate(date); shortDate = shortDate.substr(0, 10); shortDate.erase(std::remove(shortDate.begin(), shortDate.end(), '-'), shortDate.end());
   request.setHeader("Authorization", authorization(selected, credentials, shortDate,
